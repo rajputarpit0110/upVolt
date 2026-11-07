@@ -4,7 +4,7 @@ export const MENTORS = [
     name: 'Divya Narayan',
     role: 'Lead Mentor',
     isLead: true,
-    image: '/images/mentors/arjun_sharma.jpg',
+    image: 'https://res.cloudinary.com/uzyiejkw/image/upload/v1789133971/upvolt/mentors/mentor_divya_narayan.jpg',
     bio: '🎓 CS (AI) Branch, Projects worked on: Object Counting System Home Intrusion Detection System Fire and Smoke Alert System Temperature and AQI Monitoring System Remote Controlled Car (Rover) Member of the Centre for Drone Technology, KIET Guides juniors through the full project lifecycle — from idea selection to final implementation and troubleshooting',
     socialLinks: {
       whatsapp: 'https://wa.me/8445313145?text=' + encodeURIComponent('Hi Divya Sir! I need guidance on an Embedded Systems & IoT project with upVolt.'),

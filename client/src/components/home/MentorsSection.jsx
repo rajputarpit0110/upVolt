@@ -54,7 +54,7 @@ export const MentorsSection = () => {
               <div className="cc-lead-mentor-img-col">
                 <div className="cc-lead-mentor-img-wrap">
                   <img
-                    src={getOptimizedImageUrl(leadMentor.image || '/images/mentors/arjun_sharma.jpg', { width: 360 })}
+                    src={getOptimizedImageUrl(leadMentor.image || 'https://res.cloudinary.com/uzyiejkw/image/upload/v1789133971/upvolt/mentors/mentor_divya_narayan.jpg', { width: 360 })}
                     alt={leadMentor.name}
                     className="cc-lead-mentor-img"
                     loading="lazy"

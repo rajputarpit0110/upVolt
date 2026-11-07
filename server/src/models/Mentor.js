@@ -23,7 +23,7 @@ const mentorSchema = new mongoose.Schema({
   },
   image: {
     type: String,
-    default: '/images/mentors/arjun_sharma.jpg'
+    default: 'https://res.cloudinary.com/uzyiejkw/image/upload/v1789133971/upvolt/mentors/mentor_divya_narayan.jpg'
   },
   specialties: [{
     type: String,

@@ -10,7 +10,7 @@ const getInitialMentors = () => [
     role: process.env.MENTOR_1_ROLE || 'Lead Embedded Systems & IoT Architect',
     college: process.env.MENTOR_1_COLLEGE || 'IIT Delhi Alum • 5+ Yrs Industry Hardware Exp',
     bio: 'Specialist in 32-bit MCUs (ESP32, STM32), FreeRTOS kernel tasks, low-power BLE sensor telemetry, and reliable wireless protocols for college capstones.',
-    image: '/images/mentors/divya_narayan.pg',
+    image: 'https://res.cloudinary.com/uzyiejkw/image/upload/v1789133971/upvolt/mentors/mentor_divya_narayan.jpg',
     specialties: ['ESP32 / ESP8266', 'STM32 Architecture', 'FreeRTOS Firmware', 'BLE & MQTT'],
     projectsGuided: '420+ student projects',
     rating: 4.9,
@@ -185,7 +185,7 @@ export const createMentor = async (req, res) => {
       github: github?.trim() || process.env.MENTOR_DEFAULT_GITHUB || 'https://github.com/UPVOLT'
     };
 
-    let mentorImage = image?.trim() || '/images/mentors/divya_narayan.png';
+    let mentorImage = image?.trim() || 'https://res.cloudinary.com/uzyiejkw/image/upload/v1789133971/upvolt/mentors/mentor_divya_narayan.jpg';
     mentorImage = await uploadImageToCloudinary(mentorImage, 'upvolt/mentors');
 
     const newMentor = new Mentor({

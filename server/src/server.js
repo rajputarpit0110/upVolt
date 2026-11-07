@@ -21,6 +21,7 @@ import categoryRoutes from './routes/categoryRoutes.js';
 import sitemapRoutes from './routes/sitemapRoutes.js';
 import shoppingFeedRoutes from './routes/shoppingFeedRoutes.js';
 import reviewRoutes from './routes/reviewRoutes.js';
+import bannerRoutes from './routes/bannerRoutes.js';
 import { serveStatic } from '@hono/node-server/serve-static';
 import { initKeepAlive } from './utils/keepAlive.js';
 
@@ -158,6 +159,7 @@ app.route('/api/categories', categoryRoutes);
 app.route('/api/sitemap.xml', sitemapRoutes);
 app.route('/api/shopping-feed.xml', shoppingFeedRoutes);
 app.route('/api/reviews', reviewRoutes);
+app.route('/api/banners', bannerRoutes);
 app.use('/uploads/*', async (c, next) => {
   await next();
   c.res.headers.set('Cache-Control', 'public, max-age=31536000, immutable');

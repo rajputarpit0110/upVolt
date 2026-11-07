@@ -8,6 +8,7 @@ import { fetchAuditLogs, fetchAdminStats, resetPassword, fetchLiveAnalytics, res
 import { fetchMentors, deleteMentor } from '../services/mentorService';
 import { fetchCoupons, deleteCoupon } from '../services/couponService';
 import { fetchReels, deleteReel } from '../services/reelService';
+import { fetchAllBannersAdmin, deleteBanner, updateBanner } from '../services/bannerService';
 import { fetchDeliverySettings, updateDeliverySettings, fetchStatsSettings, updateStatsSettings, DEFAULT_STATS } from '../services/settingsService';
 import { API_BASE_URL, safeJson } from '../config/api';
 import { renderStatIcon } from '../components/home/StatsBar';
@@ -19,6 +20,8 @@ import { AddCouponModal } from '../components/admin/AddCouponModal';
 import { AddReelModal } from '../components/admin/AddReelModal';
 import { AddCategoryModal } from '../components/admin/AddCategoryModal';
 import { EditCategoryModal } from '../components/admin/EditCategoryModal';
+import { AddBannerModal } from '../components/admin/AddBannerModal';
+import { EditBannerModal } from '../components/admin/EditBannerModal';
 import { DeleteConfirmModal } from '../components/common/DeleteConfirmModal';
 import { WhatsAppIcon, LinkedInIcon, InstagramIcon, GitHubIcon } from '../components/common/SocialIcons';
 import { Badge } from '../components/common/Badge';
@@ -127,6 +130,16 @@ export const AdminDashboard = () => {
   const [isAddReelModalOpen, setIsAddReelModalOpen] = useState(initialModal === 'addReel');
   const [reelToDelete, setReelToDelete] = useState(null);
   const [deleteReelLoading, setDeleteReelLoading] = useState(false);
+
+  // Hero Banners state
+  const [banners, setBanners] = useState([]);
+  const [bannersLoading, setBannersLoading] = useState(false);
+  const [bannerSearch, setBannerSearch] = useState('');
+  const [isAddBannerModalOpen, setIsAddBannerModalOpen] = useState(false);
+  const [isEditBannerModalOpen, setIsEditBannerModalOpen] = useState(false);
+  const [bannerToEdit, setBannerToEdit] = useState(null);
+  const [bannerToDelete, setBannerToDelete] = useState(null);
+  const [deleteBannerLoading, setDeleteBannerLoading] = useState(false);
 
   // Orders state
   const [orders, setOrders] = useState([]);
@@ -388,6 +401,19 @@ export const AdminDashboard = () => {
     }
   };
 
+  // Load hero banners
+  const loadBanners = async () => {
+    setBannersLoading(true);
+    try {
+      const res = await fetchAllBannersAdmin(token);
+      setBanners(res || []);
+    } catch (err) {
+      console.warn('Failed to load hero banners:', err);
+    } finally {
+      setBannersLoading(false);
+    }
+  };
+
   // Load audit logs (All 3 Admins)
   const loadAuditLogs = async () => {
     setAuditLoading(true);
@@ -514,6 +540,9 @@ export const AdminDashboard = () => {
     if (isAdmin && activeTab === 'reels') {
       loadReels();
     }
+    if (isAdmin && activeTab === 'banners') {
+      loadBanners();
+    }
     if (isAdmin && activeTab === 'delivery') {
       loadDeliverySettings();
     }
@@ -633,6 +662,47 @@ export const AdminDashboard = () => {
       throw err;
     } finally {
       setDeleteReelLoading(false);
+    }
+  };
+
+  const handleConfirmDeleteBanner = async () => {
+    if (!bannerToDelete) return;
+    setDeleteBannerLoading(true);
+
+    try {
+      await deleteBanner(bannerToDelete._id || bannerToDelete.id, token);
+      setActionNotice({
+        type: 'success',
+        text: `Banner "${bannerToDelete.title}" deleted successfully.`
+      });
+      setBannerToDelete(null);
+      loadBanners();
+      loadAuditLogs();
+    } catch (err) {
+      setActionNotice({
+        type: 'error',
+        text: err.message || 'Failed to delete banner.'
+      });
+      throw err;
+    } finally {
+      setDeleteBannerLoading(false);
+    }
+  };
+
+  const handleToggleBannerActive = async (b) => {
+    try {
+      await updateBanner(b._id || b.id, { isActive: !b.isActive }, token);
+      setActionNotice({
+        type: 'success',
+        text: `Banner "${b.title}" is now ${!b.isActive ? 'Active' : 'Hidden'}.`
+      });
+      loadBanners();
+      loadAuditLogs();
+    } catch (err) {
+      setActionNotice({
+        type: 'error',
+        text: err.message || 'Failed to update banner status.'
+      });
     }
   };
 
@@ -895,6 +965,15 @@ export const AdminDashboard = () => {
     );
   });
 
+  const filteredBanners = banners.filter(b => {
+    if (!bannerSearch.trim()) return true;
+    const q = bannerSearch.toLowerCase();
+    return (
+      (b.title && b.title.toLowerCase().includes(q)) ||
+      (b.link && b.link.toLowerCase().includes(q))
+    );
+  });
+
   const filteredAuditLogs = auditLogs.filter(log => {
     if (auditAdminFilter !== 'all') {
       const matchUsername = log.adminUsername === auditAdminFilter;
@@ -1047,6 +1126,18 @@ export const AdminDashboard = () => {
           >
             <Layers size={17} />
             <span>Categories ({categories.length})</span>
+          </button>
+
+          <button
+            type="button"
+            className={`cc-admin-tab-btn ${activeTab === 'banners' ? 'cc-admin-tab-btn--active' : ''}`}
+            onClick={() => {
+              setActiveTab('banners');
+              loadBanners();
+            }}
+          >
+            <ImageIcon size={17} />
+            <span>Hero Banners ({banners.length})</span>
           </button>
 
           <button
@@ -1510,6 +1601,221 @@ export const AdminDashboard = () => {
                             </td>
                           </tr>
                         ))
+                    )}
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        )}
+
+        {/* TAB: HERO BANNERS MANAGEMENT */}
+        {activeTab === 'banners' && (
+          <div className="cc-admin-tab-content">
+            <div className="cc-admin-toolbar glass-panel">
+              <div className="cc-search-box" style={{ maxWidth: 360 }}>
+                <Search size={16} className="cc-search-icon" />
+                <input
+                  type="text"
+                  placeholder="Search banners by title or link..."
+                  value={bannerSearch}
+                  onChange={(e) => setBannerSearch(e.target.value)}
+                  className="cc-search-input"
+                />
+              </div>
+
+              <div style={{ display: 'flex', gap: 10 }}>
+                <button
+                  type="button"
+                  className="cc-btn cc-btn--outline cc-btn--sm"
+                  onClick={loadBanners}
+                  disabled={bannersLoading}
+                  title="Reload banners"
+                >
+                  <RefreshCw size={14} className={bannersLoading ? 'cc-spinner' : ''} />
+                  <span>Refresh</span>
+                </button>
+                <button
+                  type="button"
+                  className="cc-btn cc-btn--primary cc-btn--sm"
+                  onClick={() => setIsAddBannerModalOpen(true)}
+                  style={{
+                    background: 'linear-gradient(135deg, #2563EB 0%, #38BDF8 100%)',
+                    borderColor: 'transparent'
+                  }}
+                >
+                  <Plus size={14} />
+                  <span>Add Hero Banner</span>
+                </button>
+              </div>
+            </div>
+
+            {/* Banner Guide Card */}
+            <div
+              className="glass-panel"
+              style={{
+                padding: '14px 20px',
+                marginBottom: 16,
+                borderRadius: 14,
+                display: 'flex',
+                alignItems: 'center',
+                gap: 14,
+                background: 'rgba(37, 99, 235, 0.08)',
+                border: '1px solid rgba(59, 130, 246, 0.25)'
+              }}
+            >
+              <ImageIcon size={24} style={{ color: '#38BDF8', flexShrink: 0 }} />
+              <div style={{ fontSize: '0.85rem', color: 'var(--text-secondary)', lineHeight: 1.5 }}>
+                <strong style={{ color: 'var(--text-primary)' }}>Homepage Hero Carousel:</strong> You can add 1, 2, 3 or more banners. Text and graphics should be written directly inside the banner image. On laptops, the banner displays at half-screen height (~48vh), while on mobile phones it displays at compact touch-swipeable height (~195px).
+              </div>
+            </div>
+
+            <div className="glass-panel cc-admin-table-card">
+              <div className="cc-table-wrapper">
+                <table className="cc-table">
+                  <thead>
+                    <tr>
+                      <th style={{ width: 170 }}>Banner Preview</th>
+                      <th>Title & Label</th>
+                      <th>Click Destination Link</th>
+                      <th style={{ textAlign: 'center' }}>Order</th>
+                      <th>Status</th>
+                      <th>Added By</th>
+                      <th style={{ textAlign: 'right' }}>Actions</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {bannersLoading ? (
+                      <tr>
+                        <td colSpan={7} style={{ textAlign: 'center', padding: '40px 0' }}>
+                          Loading hero banners...
+                        </td>
+                      </tr>
+                    ) : filteredBanners.length === 0 ? (
+                      <tr>
+                        <td colSpan={7} style={{ textAlign: 'center', padding: '40px 0', color: 'var(--text-muted)' }}>
+                          No hero banners found. Click "Add Hero Banner" to create your first slide.
+                        </td>
+                      </tr>
+                    ) : (
+                      filteredBanners.map((b) => (
+                        <tr key={b._id || b.id}>
+                          <td style={{ width: 170 }}>
+                            <div style={{
+                              width: 150,
+                              height: 65,
+                              borderRadius: 10,
+                              overflow: 'hidden',
+                              background: 'rgba(15, 23, 42, 0.6)',
+                              border: '1px solid rgba(255, 255, 255, 0.1)',
+                              boxShadow: '0 2px 8px rgba(0,0,0,0.2)'
+                            }}>
+                              <img
+                                src={b.image}
+                                alt={b.title}
+                                style={{ width: '100%', height: '100%', objectFit: 'cover' }}
+                                loading="lazy"
+                              />
+                            </div>
+                          </td>
+                          <td>
+                            <div style={{ fontWeight: 600, color: 'var(--text-primary)', fontSize: '0.92rem' }}>
+                              {b.title}
+                            </div>
+                            <div style={{ fontSize: '0.75rem', color: 'var(--text-muted)' }}>
+                              ID: {b._id || b.id}
+                            </div>
+                          </td>
+                          <td>
+                            <a
+                              href={b.link}
+                              target={b.link?.startsWith('http') ? '_blank' : '_self'}
+                              rel="noopener noreferrer"
+                              style={{
+                                color: '#38BDF8',
+                                fontSize: '0.85rem',
+                                display: 'inline-flex',
+                                alignItems: 'center',
+                                gap: 4,
+                                textDecoration: 'none'
+                              }}
+                            >
+                              <span>{b.link || '/shop'}</span>
+                              <ExternalLink size={12} />
+                            </a>
+                          </td>
+                          <td style={{ textAlign: 'center' }}>
+                            <span style={{
+                              display: 'inline-block',
+                              padding: '2px 8px',
+                              borderRadius: 8,
+                              background: 'rgba(255, 255, 255, 0.08)',
+                              fontSize: '0.82rem',
+                              fontWeight: 600
+                            }}>
+                              #{b.order ?? 0}
+                            </span>
+                          </td>
+                          <td>
+                            <button
+                              type="button"
+                              onClick={() => handleToggleBannerActive(b)}
+                              title="Click to toggle status"
+                              style={{
+                                display: 'inline-flex',
+                                alignItems: 'center',
+                                gap: 6,
+                                padding: '4px 10px',
+                                borderRadius: 12,
+                                fontSize: '0.78rem',
+                                fontWeight: 600,
+                                border: 'none',
+                                cursor: 'pointer',
+                                background: b.isActive !== false ? 'rgba(16, 185, 129, 0.15)' : 'rgba(239, 68, 68, 0.15)',
+                                color: b.isActive !== false ? '#10B981' : '#EF4444'
+                              }}
+                            >
+                              <span
+                                style={{
+                                  width: 6,
+                                  height: 6,
+                                  borderRadius: '50%',
+                                  background: b.isActive !== false ? '#10B981' : '#EF4444'
+                                }}
+                              />
+                              <span>{b.isActive !== false ? 'Active' : 'Hidden'}</span>
+                            </button>
+                          </td>
+                          <td>
+                            <span style={{ fontSize: '0.82rem', color: 'var(--text-muted)' }}>
+                              {b.addedByName || 'upVolt Admin'}
+                            </span>
+                          </td>
+                          <td style={{ textAlign: 'right' }}>
+                            <div style={{ display: 'flex', gap: 6, justifyContent: 'flex-end' }}>
+                              <button
+                                type="button"
+                                className="cc-action-icon-btn"
+                                title="Edit banner"
+                                onClick={() => {
+                                  setBannerToEdit(b);
+                                  setIsEditBannerModalOpen(true);
+                                }}
+                              >
+                                <Edit size={16} />
+                              </button>
+                              <button
+                                type="button"
+                                className="cc-action-icon-btn cc-action-icon-btn--danger"
+                                title="Delete banner"
+                                onClick={() => setBannerToDelete(b)}
+                              >
+                                <Trash2 size={16} />
+                              </button>
+                            </div>
+                          </td>
+                        </tr>
+                      ))
                     )}
                   </tbody>
                 </table>
@@ -3306,6 +3612,46 @@ export const AdminDashboard = () => {
         itemCategory={`Total: ₹${orderToDelete?.totalAmount || ''}`}
         itemType="order"
         loading={deleteOrderLoading}
+      />
+
+      {/* Add Hero Banner Modal */}
+      <AddBannerModal
+        isOpen={isAddBannerModalOpen}
+        onClose={() => setIsAddBannerModalOpen(false)}
+        nextOrder={banners.length}
+        onBannerAdded={() => {
+          loadBanners();
+          loadAuditLogs();
+        }}
+      />
+
+      {/* Edit Hero Banner Modal */}
+      <EditBannerModal
+        isOpen={isEditBannerModalOpen}
+        onClose={() => {
+          setIsEditBannerModalOpen(false);
+          setBannerToEdit(null);
+        }}
+        banner={bannerToEdit}
+        onBannerUpdated={() => {
+          loadBanners();
+          loadAuditLogs();
+        }}
+      />
+
+      {/* Delete Confirmation Modal for Hero Banner */}
+      <DeleteConfirmModal
+        isOpen={Boolean(bannerToDelete)}
+        onClose={() => {
+          if (!deleteBannerLoading) setBannerToDelete(null);
+        }}
+        onConfirm={handleConfirmDeleteBanner}
+        itemName={bannerToDelete?.title || 'Hero Banner'}
+        itemSku={bannerToDelete?.link || ''}
+        itemCategory={`Display Order: #${bannerToDelete?.order ?? 0}`}
+        itemImage={bannerToDelete?.image || ''}
+        itemType="banner"
+        loading={deleteBannerLoading}
       />
     </div>
   );

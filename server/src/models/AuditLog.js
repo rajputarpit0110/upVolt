@@ -10,11 +10,15 @@ const auditLogSchema = new mongoose.Schema({
       'ORDER_STATUS_UPDATED',
       'ADMIN_PASSWORD_RESET',
       'MENTOR_ADDED',
+      'MENTOR_UPDATED',
       'MENTOR_DELETED',
       'COUPON_CREATED',
       'COUPON_DELETED',
       'REEL_CREATED',
       'REEL_DELETED',
+      'BANNER_ADDED',
+      'BANNER_UPDATED',
+      'BANNER_DELETED',
       'DELIVERY_SETTINGS_UPDATED'
     ],
     required: true
@@ -43,7 +47,7 @@ const auditLogSchema = new mongoose.Schema({
   },
   targetType: {
     type: String,
-    enum: ['Product', 'Order', 'User', 'System', 'Mentor', 'Coupon', 'Reel', 'Settings'],
+    enum: ['Product', 'Order', 'User', 'System', 'Mentor', 'Coupon', 'Reel', 'Settings', 'Banner'],
     required: true
   },
   targetId: {
