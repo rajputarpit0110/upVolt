@@ -144,11 +144,6 @@ export const Hero = () => {
                   className={`cc-hero-banner-slide ${isActive ? 'cc-hero-banner-slide--active' : ''}`}
                   aria-hidden={!isActive}
                 >
-                  <div
-                    className="cc-hero-banner-backdrop"
-                    style={{ backgroundImage: `url(${banner.image})` }}
-                    aria-hidden="true"
-                  />
                   <picture className="cc-hero-banner-picture">
                     {banner.mobileImage && (
                       <source media="(max-width: 768px)" srcSet={banner.mobileImage} />

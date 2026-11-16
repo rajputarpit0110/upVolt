@@ -74,51 +74,30 @@
   position: relative;
   width: 100%;
   height: 100%;
-  display: flex;
-  align-items: center;
-  justify-content: center;
   overflow: hidden;
   background: #060B15;
-}
-
-/* Ambient glow / subtle blurred backdrop matching the banner's dominant colors */
-.cc-hero-banner-backdrop {
-  position: absolute;
-  inset: -25px;
-  background-size: cover;
-  background-position: center;
-  filter: blur(36px) brightness(0.5);
-  opacity: 0.7;
-  transform: scale(1.15);
-  pointer-events: none;
-  z-index: 1;
 }
 
 .cc-hero-banner-picture {
   position: relative;
   width: 100%;
   height: 100%;
-  display: flex;
-  align-items: center;
-  justify-content: center;
+  display: block;
   z-index: 2;
 }
 
-/* The Banner Image: object-fit: contain ensures 100% of the graphic & text is visible */
+/* The Banner Image: object-fit: cover fills 100% of the carousel width edge-to-edge (no side empty spaces) */
 .cc-hero-banner-img {
   width: 100%;
   height: 100%;
-  max-width: 100%;
-  max-height: 100%;
-  object-fit: contain; /* NEVER CROPS: Every title, offer, date & T&C stays 100% visible */
+  object-fit: cover;
   object-position: center;
   display: block;
   transition: transform 6s cubic-bezier(0.25, 1, 0.5, 1);
-  filter: drop-shadow(0 8px 24px rgba(0, 0, 0, 0.45));
 }
 
 .cc-hero-banner-link:hover .cc-hero-banner-img {
-  transform: scale(1.015);
+  transform: scale(1.02);
 }
 
 /* Navigation Arrows (Desktop / Laptop) */
@@ -252,9 +231,7 @@
     box-shadow: 0 6px 18px -4px rgba(37, 99, 235, 0.2);
   }
 
-  .cc-hero-banner-backdrop {
-    display: none; /* Mobile screen is exactly 16:9 so image fills cleanly */
-  }
+
 
   .cc-hero-banner-img {
     width: 100%;
