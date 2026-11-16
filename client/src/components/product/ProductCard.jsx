@@ -138,8 +138,9 @@ export const ProductCard = ({ product }) => {
                 onClick={handleAddToCart}
                 title="Add to Cart"
               >
-                <ShoppingCart size={14} />
-                <span>Add to Cart</span>
+                <ShoppingCart size={13} />
+                <span className="cc-btn-text-desktop">Add to Cart</span>
+                <span className="cc-btn-text-mobile">Add</span>
               </button>
 
               <button
@@ -148,8 +149,10 @@ export const ProductCard = ({ product }) => {
                 onClick={handleBuyNow}
                 title="Buy Now directly"
               >
-                <Zap size={14} />
-                <span>Buy Now</span>
+                <Zap size={13} />
+                <span className="cc-btn-text-desktop">Buy Now</span>
+                <span className="cc-btn-text-mobile">Buy Now</span>
+                <span className="cc-btn-text-tiny">Buy</span>
               </button>
             </>
           )}

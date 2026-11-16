@@ -2255,8 +2255,27 @@
     padding: 14px 10px;
   }
 
+  .cc-detail-buy-section {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+  }
+
   .cc-qty-stepper {
-    width: 95px !important;
+    grid-column: 1 / -1;
+    width: 100% !important;
+    max-width: 140px;
+    margin: 0 auto 4px;
+    height: 42px;
+  }
+
+  .cc-detail-add-btn,
+  .cc-detail-buynow-btn {
+    width: 100% !important;
+    height: 44px;
+    font-size: 0.88rem !important;
+    padding: 0 8px !important;
+    gap: 5px !important;
   }
 }
 

@@ -1,8 +1,8 @@
 /* =========================================================
-   upVolt Hero Banner Carousel
-   Configurable by Admin, supporting 1, 2, 3+ banners
-   Laptop: Half-screen height (~48vh)
-   Mobile: Compact banner height (~195px) with touch swipe
+   upVolt Hero Banner Carousel (Flipkart / Modern E-Commerce Style)
+   Banner Never Crops ("Banner kate naa")
+   Laptop: Half-screen height (~48vh) with ambient glow backdrop
+   Mobile: 16:9 aspect-ratio matching mobile screen width (~195px) with touch swipe
    ========================================================= */
 
 .cc-hero-banner-section {
@@ -28,7 +28,7 @@
   height: clamp(340px, 48vh, 480px); /* Exactly half laptop screen height */
   border-radius: 20px;
   overflow: hidden;
-  background: linear-gradient(135deg, rgba(15, 23, 42, 0.8) 0%, rgba(30, 41, 59, 0.7) 100%);
+  background: #060B15;
   border: 1px solid rgba(255, 255, 255, 0.1);
   box-shadow: 0 16px 40px -10px rgba(0, 0, 0, 0.5), 0 0 25px rgba(37, 99, 235, 0.15);
   user-select: none;
@@ -36,9 +36,9 @@
 }
 
 [data-theme="light"] .cc-hero-banner-carousel {
-  background: linear-gradient(135deg, #F8FAFC 0%, #EFF6FF 100%);
-  border: 1px solid rgba(37, 99, 235, 0.18);
-  box-shadow: 0 14px 35px -8px rgba(37, 99, 235, 0.15), 0 2px 8px rgba(0, 0, 0, 0.04);
+  background: #0F172A; /* Keeps deep rich background for tech banners */
+  border: 1px solid rgba(37, 99, 235, 0.25);
+  box-shadow: 0 14px 35px -8px rgba(37, 99, 235, 0.18), 0 2px 8px rgba(0, 0, 0, 0.06);
 }
 
 /* Slides Track */
@@ -74,21 +74,51 @@
   position: relative;
   width: 100%;
   height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
   overflow: hidden;
+  background: #060B15;
 }
 
-/* The Banner Image */
+/* Ambient glow / subtle blurred backdrop matching the banner's dominant colors */
+.cc-hero-banner-backdrop {
+  position: absolute;
+  inset: -25px;
+  background-size: cover;
+  background-position: center;
+  filter: blur(36px) brightness(0.5);
+  opacity: 0.7;
+  transform: scale(1.15);
+  pointer-events: none;
+  z-index: 1;
+}
+
+.cc-hero-banner-picture {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 2;
+}
+
+/* The Banner Image: object-fit: contain ensures 100% of the graphic & text is visible */
 .cc-hero-banner-img {
   width: 100%;
   height: 100%;
-  object-fit: cover;
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: contain; /* NEVER CROPS: Every title, offer, date & T&C stays 100% visible */
   object-position: center;
   display: block;
   transition: transform 6s cubic-bezier(0.25, 1, 0.5, 1);
+  filter: drop-shadow(0 8px 24px rgba(0, 0, 0, 0.45));
 }
 
 .cc-hero-banner-link:hover .cc-hero-banner-img {
-  transform: scale(1.02);
+  transform: scale(1.015);
 }
 
 /* Navigation Arrows (Desktop / Laptop) */
@@ -102,7 +132,7 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  background: rgba(15, 23, 42, 0.65);
+  background: rgba(15, 23, 42, 0.75);
   backdrop-filter: blur(8px);
   -webkit-backdrop-filter: blur(8px);
   border: 1px solid rgba(255, 255, 255, 0.2);
@@ -115,10 +145,10 @@
 }
 
 [data-theme="light"] .cc-hero-nav-arrow {
-  background: rgba(255, 255, 255, 0.85);
-  border-color: rgba(37, 99, 235, 0.25);
+  background: rgba(255, 255, 255, 0.9);
+  border-color: rgba(37, 99, 235, 0.3);
   color: #1E293B;
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
 }
 
 .cc-hero-nav-arrow--prev {
@@ -152,17 +182,17 @@
   align-items: center;
   gap: 7px;
   z-index: 10;
-  background: rgba(15, 23, 42, 0.45);
+  background: rgba(15, 23, 42, 0.55);
   backdrop-filter: blur(6px);
   -webkit-backdrop-filter: blur(6px);
-  padding: 5px 10px;
+  padding: 5px 11px;
   border-radius: 9999px;
-  border: 1px solid rgba(255, 255, 255, 0.12);
+  border: 1px solid rgba(255, 255, 255, 0.15);
 }
 
 [data-theme="light"] .cc-hero-banner-dots {
-  background: rgba(255, 255, 255, 0.65);
-  border-color: rgba(0, 0, 0, 0.08);
+  background: rgba(255, 255, 255, 0.8);
+  border-color: rgba(0, 0, 0, 0.12);
 }
 
 .cc-hero-banner-dot {
@@ -177,7 +207,7 @@
 }
 
 [data-theme="light"] .cc-hero-banner-dot {
-  background: rgba(15, 23, 42, 0.25);
+  background: rgba(15, 23, 42, 0.35);
 }
 
 .cc-hero-banner-dot--active {
@@ -188,11 +218,13 @@
 
 [data-theme="light"] .cc-hero-banner-dot--active {
   background: #2563EB;
-  box-shadow: 0 0 10px rgba(37, 99, 235, 0.4);
+  box-shadow: 0 0 10px rgba(37, 99, 235, 0.45);
 }
 
 /* =========================================================
-   Mobile View (Keeping exact mobile height as requested: ~195px)
+   Mobile View: Flipkart Style (aspect-ratio: 16/9)
+   The banner maintains its exact natural proportions edge-to-edge.
+   Zero text cropped, zero cut off.
    ========================================================= */
 
 @media (max-width: 768px) {
@@ -201,19 +233,34 @@
   }
 
   .cc-hero-banner-container {
-    padding: 0 14px;
+    padding: 0 12px;
   }
 
   .cc-hero-banner-carousel {
-    height: 195px !important; /* Preserves exact previous mobile banner card height */
-    min-height: 180px;
-    max-height: 215px;
-    border-radius: 16px;
-    box-shadow: 0 8px 24px -6px rgba(0, 0, 0, 0.35);
+    width: 100% !important;
+    aspect-ratio: 16 / 9 !important; /* Perfect Flipkart-style natural banner scale */
+    height: auto !important;
+    min-height: 0 !important;
+    max-height: none !important;
+    border-radius: 14px;
+    box-shadow: 0 6px 20px -4px rgba(0, 0, 0, 0.4);
+    background: #060B15;
   }
 
   [data-theme="light"] .cc-hero-banner-carousel {
-    box-shadow: 0 8px 20px -4px rgba(37, 99, 235, 0.15);
+    background: #060B15;
+    box-shadow: 0 6px 18px -4px rgba(37, 99, 235, 0.2);
+  }
+
+  .cc-hero-banner-backdrop {
+    display: none; /* Mobile screen is exactly 16:9 so image fills cleanly */
+  }
+
+  .cc-hero-banner-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover !important; /* On 16:9 container, 16:9 image fills 100% without letterboxing */
+    border-radius: 14px;
   }
 
   /* Arrows are hidden on touch devices to maximize clean image area */
@@ -222,7 +269,7 @@
   }
 
   .cc-hero-banner-dots {
-    bottom: 9px;
+    bottom: 8px;
     padding: 3px 8px;
     gap: 5px;
   }
@@ -234,12 +281,5 @@
 
   .cc-hero-banner-dot--active {
     width: 18px;
-  }
-}
-
-@media (max-width: 380px) {
-  .cc-hero-banner-carousel {
-    height: 175px !important;
-    border-radius: 14px;
   }
 }
