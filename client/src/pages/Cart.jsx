@@ -232,7 +232,8 @@ export const Cart = () => {
                     </div>
 
                     <div className="cc-cart-item__subtotal">
-                      ₹{item.price * item.quantity}
+                      <span className="cc-subtotal-label">Total: </span>
+                      <span className="cc-subtotal-val">₹{item.price * item.quantity}</span>
                     </div>
                   </div>
                 );
@@ -284,10 +285,13 @@ export const Cart = () => {
                 <span>₹{cartSubtotal}</span>
               </div>
 
-              <div className="cc-summary-row">
+              <div className="cc-summary-row cc-summary-row--shipping">
                 <span>Delivery / Shipping</span>
                 {shippingFee === 0 && cartSubtotal > 0 ? (
-                  <span className="cc-free-shipping">FREE (Order &gt;= ₹{deliverySettings.freeDeliveryThreshold ?? 499})</span>
+                  <span className="cc-free-shipping">
+                    <span className="cc-free-shipping-tag">FREE</span>
+                    <span className="cc-free-shipping-note"> (₹{deliverySettings.freeDeliveryThreshold ?? 499}+ order)</span>
+                  </span>
                 ) : (
                   <span>{cartSubtotal === 0 ? '₹0' : `₹${shippingFee}`}</span>
                 )}

@@ -74,12 +74,12 @@ export const Orders = () => {
         description="Track your upVolt orders and delivery status." 
       />
       <div className="container">
-        <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: 30 }}>
+        <div className="cc-orders-top-bar">
           <div>
             <h1 className="cc-orders-title">Your Hardware Orders</h1>
             <p className="cc-orders-subtitle">Track your project components and delivery to your college campus.</p>
           </div>
-          <div style={{ display: 'flex', gap: '10px' }}>
+          <div className="cc-orders-top-actions">
             <button
               type="button"
               className="cc-btn cc-btn--primary"

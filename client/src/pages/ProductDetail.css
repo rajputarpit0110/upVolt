@@ -584,6 +584,11 @@
   font-weight: 700;
 }
 
+.cc-detail-btn--full {
+  width: 100% !important;
+  grid-column: 1 / -1 !important;
+}
+
 /* WhatsApp Box */
 .cc-detail-whatsapp-box {
   margin-bottom: 24px;

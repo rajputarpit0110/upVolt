@@ -368,17 +368,20 @@ export const Checkout = () => {
         <div className="cc-checkout-stepper">
           <div className={`cc-step ${step >= 1 ? 'cc-step--active' : ''}`}>
             <span className="cc-step__num">1</span>
-            <span className="cc-step__title">Delivery Address</span>
+            <span className="cc-step__title cc-step__title--desktop">Delivery Address</span>
+            <span className="cc-step__title cc-step__title--mobile">Address</span>
           </div>
           <div className="cc-step__line" />
           <div className={`cc-step ${step >= 2 ? 'cc-step--active' : ''}`}>
             <span className="cc-step__num">2</span>
-            <span className="cc-step__title">Review &amp; Delivery</span>
+            <span className="cc-step__title cc-step__title--desktop">Review &amp; Delivery</span>
+            <span className="cc-step__title cc-step__title--mobile">Review</span>
           </div>
           <div className="cc-step__line" />
           <div className={`cc-step ${step >= 3 ? 'cc-step--active' : ''}`}>
             <span className="cc-step__num">3</span>
-            <span className="cc-step__title">Payment</span>
+            <span className="cc-step__title cc-step__title--desktop">Payment</span>
+            <span className="cc-step__title cc-step__title--mobile">Pay</span>
           </div>
         </div>
 
@@ -602,8 +605,8 @@ export const Checkout = () => {
                   <h3>Order Items ({cartItems.length})</h3>
                   {cartItems.map((item) => (
                     <div key={item._id || item.id} className="cc-review-item-row">
-                      <span>{item.name} × {item.quantity}</span>
-                      <strong>₹{item.price * item.quantity}</strong>
+                      <span className="cc-review-item-name">{item.name} <span className="cc-review-item-qty">× {item.quantity}</span></span>
+                      <strong className="cc-review-item-price">₹{item.price * item.quantity}</strong>
                     </div>
                   ))}
                 </div>

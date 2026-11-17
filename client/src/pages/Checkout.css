@@ -46,6 +46,14 @@
   font-size: 0.9rem;
 }
 
+.cc-step__title--desktop {
+  display: inline;
+}
+
+.cc-step__title--mobile {
+  display: none;
+}
+
 .cc-step__line {
   width: 40px;
   height: 2px;
@@ -602,8 +610,12 @@
 }
 
 @media (max-width: 900px) {
+  .cc-checkout-page {
+    padding: 24px 0 60px;
+  }
   .cc-checkout-layout {
     grid-template-columns: 1fr;
+    gap: 24px;
   }
   .cc-form-grid {
     grid-template-columns: 1fr;
@@ -613,5 +625,165 @@
   }
   .cc-delivery-options-grid {
     grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 640px) {
+  .cc-checkout-stepper {
+    gap: 6px;
+    margin-bottom: 24px;
+    padding: 0 4px;
+  }
+  .cc-step {
+    gap: 5px;
+  }
+  .cc-step__title--desktop {
+    display: none;
+  }
+  .cc-step__title--mobile {
+    display: inline;
+    font-size: 0.8rem;
+    font-weight: 700;
+  }
+  .cc-step__num {
+    width: 24px;
+    height: 24px;
+    font-size: 0.76rem;
+  }
+  .cc-step__line {
+    width: 18px;
+  }
+
+  .cc-checkout-form-container {
+    padding: 20px 16px;
+    border-radius: var(--radius-lg);
+  }
+  .cc-checkout-step-title {
+    font-size: 1.35rem;
+    margin-bottom: 4px;
+  }
+  .cc-checkout-step-sub {
+    font-size: 0.82rem;
+    margin-bottom: 18px;
+    line-height: 1.4;
+  }
+
+  .cc-checkout-form-footer {
+    flex-direction: column-reverse;
+    gap: 12px;
+    align-items: stretch;
+    padding-top: 16px;
+  }
+  .cc-checkout-form-footer button,
+  .cc-checkout-form-footer .cc-btn {
+    width: 100% !important;
+    justify-content: center;
+    font-size: 0.95rem;
+  }
+  .cc-back-btn {
+    text-align: center;
+    padding: 8px;
+    display: block;
+    font-size: 0.84rem;
+  }
+
+  .cc-review-address-box {
+    padding: 14px 12px;
+    font-size: 0.86rem;
+  }
+
+  .cc-delivery-card {
+    padding: 12px 10px;
+    gap: 10px;
+  }
+  .cc-delivery-card-title {
+    font-size: 0.88rem;
+  }
+  .cc-delivery-price {
+    font-size: 0.88rem;
+  }
+  .cc-delivery-card-desc {
+    font-size: 0.76rem;
+  }
+
+  .cc-payment-option {
+    padding: 14px 12px;
+    gap: 10px;
+  }
+  .cc-payment-info-header {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 4px;
+  }
+  .cc-payment-info strong {
+    font-size: 0.92rem;
+  }
+  .cc-payment-info span {
+    font-size: 0.8rem;
+  }
+  .cc-payment-chips {
+    gap: 4px;
+  }
+  .cc-payment-chip {
+    font-size: 0.68rem;
+    padding: 2px 6px;
+  }
+
+  .cc-checkout-summary {
+    padding: 20px 16px;
+    border-radius: var(--radius-lg);
+  }
+
+  .cc-order-success-card {
+    padding: 28px 16px;
+    margin: 20px auto;
+    border-radius: var(--radius-lg);
+  }
+  .cc-order-success-card h1 {
+    font-size: 1.5rem;
+  }
+  .cc-success-details-card {
+    padding: 14px 12px;
+    gap: 10px;
+  }
+  .cc-success-detail-row {
+    flex-direction: column;
+    gap: 2px;
+    border-bottom: 1px solid var(--border-subtle);
+    padding-bottom: 6px;
+  }
+  .cc-success-detail-row:last-child {
+    border-bottom: none;
+    padding-bottom: 0;
+  }
+  .cc-success-actions {
+    flex-direction: column;
+    width: 100%;
+    gap: 10px;
+  }
+  .cc-success-actions a,
+  .cc-success-actions button {
+    width: 100% !important;
+    display: block;
+  }
+}
+
+@media (max-width: 480px) {
+  .cc-step__line {
+    width: 12px;
+  }
+  .cc-step__title--mobile {
+    font-size: 0.74rem;
+  }
+  .cc-checkout-form-container {
+    padding: 16px 12px;
+  }
+  .cc-form-field input,
+  .cc-address-textarea {
+    padding: 9px 12px;
+    font-size: 0.86rem;
+  }
+  .cc-checkout-summary-title {
+    font-size: 1.15rem;
   }
 }
