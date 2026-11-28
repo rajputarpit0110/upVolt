@@ -8,7 +8,7 @@ import { fetchAuditLogs, fetchAdminStats, resetPassword, fetchLiveAnalytics, res
 import { fetchMentors, deleteMentor } from '../services/mentorService';
 import { fetchCoupons, deleteCoupon } from '../services/couponService';
 import { fetchReels, deleteReel } from '../services/reelService';
-import { fetchAllBannersAdmin, deleteBanner, updateBanner } from '../services/bannerService';
+import { fetchBanners, fetchAllBannersAdmin, deleteBanner, updateBanner } from '../services/bannerService';
 import { fetchDeliverySettings, updateDeliverySettings, fetchStatsSettings, updateStatsSettings, DEFAULT_STATS } from '../services/settingsService';
 import { API_BASE_URL, safeJson } from '../config/api';
 import { renderStatIcon } from '../components/home/StatsBar';
@@ -409,7 +409,23 @@ export const AdminDashboard = () => {
       const res = await fetchAllBannersAdmin(token);
       setBanners(res || []);
     } catch (err) {
-      console.warn('Failed to load hero banners:', err);
+      console.warn('Failed to load admin hero banners, falling back to active banners:', err);
+      try {
+        const fallbackRes = await fetchBanners();
+        setBanners(fallbackRes.banners || []);
+      } catch {
+        setBanners([]);
+      }
+      if (
+        err.message?.toLowerCase().includes('token') ||
+        err.message?.toLowerCase().includes('denied') ||
+        err.message?.toLowerCase().includes('permission')
+      ) {
+        setActionNotice({
+          type: 'error',
+          text: 'Admin session expired or invalid. Please re-login as Admin to add, edit, or delete banners.'
+        });
+      }
     } finally {
       setBannersLoading(false);
     }
@@ -477,6 +493,7 @@ export const AdminDashboard = () => {
       loadMentors();
       loadCoupons();
       loadReels();
+      loadBanners();
       loadStats();
       loadAuditLogs();
       loadLiveAnalytics();
