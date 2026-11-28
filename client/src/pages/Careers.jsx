@@ -309,7 +309,7 @@ export const Careers = () => {
           <div className="cc-careers-hero__visual">
             <div className="cc-hero-image-wrapper glass-panel">
               <img
-                src="https://images.unsplash.com/photo-1581092160607-ee22621dd758?auto=format&fit=crop&w=1200&q=80"
+                src="/images/careers_hero.jpg"
                 alt="College engineering students building robotics and IoT hardware"
                 className="cc-hero-img"
                 loading="eager"
@@ -1339,10 +1339,13 @@ export const Careers = () => {
 
             <div className="cc-internship-visual">
               <img
-                src="https://images.unsplash.com/photo-1531482615713-2afd69097998?auto=format&fit=crop&w=800&q=80"
+                src="/images/careers_internship.jpg"
                 alt="Students collaborating on hardware technology"
                 className="cc-internship-img"
                 loading="lazy"
+                onError={(e) => {
+                  e.target.src = '/images/realistic/arduino_uno.jpg';
+                }}
               />
             </div>
           </div>
