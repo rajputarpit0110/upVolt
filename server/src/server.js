@@ -22,6 +22,7 @@ import sitemapRoutes from './routes/sitemapRoutes.js';
 import shoppingFeedRoutes from './routes/shoppingFeedRoutes.js';
 import reviewRoutes from './routes/reviewRoutes.js';
 import bannerRoutes from './routes/bannerRoutes.js';
+import ambassadorRoutes from './routes/ambassadorRoutes.js';
 import { serveStatic } from '@hono/node-server/serve-static';
 import { initKeepAlive } from './utils/keepAlive.js';
 
@@ -90,6 +91,7 @@ app.use('/api/*', async (c, next) => {
     path.startsWith('/api/auth') ||
     path.startsWith('/api/orders') ||
     path.startsWith('/api/admin') ||
+    path.startsWith('/api/ambassadors') ||
     path.startsWith('/api/payments') ||
     path.startsWith('/api/messages') ||
     !isSafeRead
@@ -160,6 +162,7 @@ app.route('/api/sitemap.xml', sitemapRoutes);
 app.route('/api/shopping-feed.xml', shoppingFeedRoutes);
 app.route('/api/reviews', reviewRoutes);
 app.route('/api/banners', bannerRoutes);
+app.route('/api/ambassadors', ambassadorRoutes);
 app.use('/uploads/*', async (c, next) => {
   await next();
   c.res.headers.set('Cache-Control', 'public, max-age=31536000, immutable');

@@ -25,6 +25,7 @@ import { EditBannerModal } from '../components/admin/EditBannerModal';
 import { DeleteConfirmModal } from '../components/common/DeleteConfirmModal';
 import { WhatsAppIcon, LinkedInIcon, InstagramIcon, GitHubIcon } from '../components/common/SocialIcons';
 import { Badge } from '../components/common/Badge';
+import { AmbassadorManagement } from '../components/admin/AmbassadorManagement';
 import {
   Film,
   ShieldCheck,
@@ -1229,6 +1230,16 @@ export const AdminDashboard = () => {
           >
             <FileText size={17} />
             <span>Activity Audit Logs</span>
+          </button>
+
+          {/* Ambassador Applications Tab */}
+          <button
+            type="button"
+            className={`cc-admin-tab-btn ${activeTab === 'ambassadors' ? 'cc-admin-tab-btn--active' : ''}`}
+            onClick={() => setActiveTab('ambassadors')}
+          >
+            <Award size={17} />
+            <span>Ambassador Applications</span>
           </button>
 
           <button
@@ -3436,6 +3447,16 @@ export const AdminDashboard = () => {
                 </div>
               </form>
             </div>
+          </div>
+        )}
+
+        {/* TAB: AMBASSADOR APPLICATIONS */}
+        {activeTab === 'ambassadors' && (
+          <div className="cc-admin-tab-content">
+            <AmbassadorManagement
+              token={localStorage.getItem('campuscircuit_token')}
+              onActionNotice={(notice) => setActionNotice(notice)}
+            />
           </div>
         )}
       </div>

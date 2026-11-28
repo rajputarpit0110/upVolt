@@ -184,6 +184,7 @@ export const Navbar = () => {
     { label: 'Shop', path: '/shop' },
     { label: 'Categories', path: '/categories' },
     { label: 'IoT Kits', path: '/shop?category=IoT+Kits' },
+    { label: 'Careers', path: '/careers' },
     { label: 'About', path: '/about' },
     { label: 'Support', path: '/contact' },
   ];

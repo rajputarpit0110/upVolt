@@ -54,9 +54,9 @@ export const Footer = () => {
             <ul className="cc-footer__links">
               <li><Link to="/about">About Us</Link></li>
               <li><Link to="/contact">Contact & Guidance</Link></li>
-              <li><Link to="/ambassadors">Campus Ambassadors</Link></li>
-              <li><Link to="/learning-hub">Student Project Hub</Link></li>
-              <li><Link to="/careers">Student Internships</Link></li>
+              <li><Link to="/careers">Campus Ambassadors</Link></li>
+              <li><Link to="/careers#internships">Student Internships</Link></li>
+              <li><Link to="/contact">Student Project Hub</Link></li>
             </ul>
           </div>
 

@@ -1,0 +1,821 @@
+/* =========================================================
+   ADMIN AMBASSADOR MANAGEMENT STYLES
+   ========================================================= */
+
+.cc-ambassador-admin {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+/* Header Row */
+.cc-amb-header-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+
+.cc-amb-section-title {
+  font-family: var(--font-display);
+  font-size: 1.65rem;
+  font-weight: 800;
+  color: var(--text-primary);
+  margin-bottom: 4px;
+}
+
+.cc-amb-section-desc {
+  font-size: 0.92rem;
+  color: var(--text-secondary);
+}
+
+.cc-amb-export-btns {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.cc-amb-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 9px 16px;
+  border-radius: var(--radius-md);
+  font-size: 0.88rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all var(--transition-fast);
+  border: 1px solid transparent;
+}
+
+.cc-amb-btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+/* Excel Button: Forest Green */
+.cc-amb-btn--excel {
+  background: linear-gradient(135deg, #10B981 0%, #059669 100%);
+  color: #FFFFFF;
+  box-shadow: 0 2px 10px rgba(16, 185, 129, 0.3);
+}
+
+.cc-amb-btn--excel:hover:not(:disabled) {
+  background: linear-gradient(135deg, #059669 0%, #047857 100%);
+  transform: translateY(-1px);
+  box-shadow: 0 4px 14px rgba(16, 185, 129, 0.45);
+}
+
+/* CSV Button: Vibrant Blue */
+.cc-amb-btn--csv {
+  background: var(--bg-surface);
+  border-color: var(--border-color);
+  color: var(--text-primary);
+}
+
+.cc-amb-btn--csv:hover:not(:disabled) {
+  border-color: var(--accent-primary);
+  color: var(--accent-primary);
+  background: var(--bg-subtle);
+}
+
+/* Refresh Button */
+.cc-amb-btn--refresh {
+  background: var(--bg-surface);
+  border-color: var(--border-color);
+  color: var(--text-muted);
+  padding: 9px 12px;
+}
+
+.cc-amb-btn--refresh:hover:not(:disabled) {
+  color: var(--accent-primary);
+  border-color: var(--accent-primary);
+}
+
+/* ---------------------------------------------------------
+   2. STATS CARDS
+   --------------------------------------------------------- */
+.cc-amb-stats-grid {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 16px;
+}
+
+.cc-amb-stat-card {
+  padding: 18px 20px;
+  border-radius: var(--radius-xl);
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  cursor: pointer;
+  transition: all var(--transition-fast);
+  border: 1px solid var(--border-subtle);
+}
+
+.cc-amb-stat-card:hover {
+  transform: translateY(-2px);
+  border-color: var(--border-glow);
+}
+
+.cc-amb-stat-card--active {
+  border-color: var(--accent-primary);
+  background: rgba(0, 163, 255, 0.08);
+  box-shadow: 0 4px 16px rgba(0, 163, 255, 0.15);
+}
+
+.cc-amb-stat-icon-wrap {
+  width: 44px;
+  height: 44px;
+  border-radius: var(--radius-lg);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.cc-amb-stat-icon--total {
+  background: rgba(0, 163, 255, 0.12);
+  color: var(--accent-primary);
+}
+
+.cc-amb-stat-icon--pending {
+  background: rgba(245, 158, 11, 0.12);
+  color: #F59E0B;
+}
+
+.cc-amb-stat-icon--shortlisted {
+  background: rgba(59, 130, 246, 0.12);
+  color: #3B82F6;
+}
+
+.cc-amb-stat-icon--selected {
+  background: rgba(16, 185, 129, 0.12);
+  color: #10B981;
+}
+
+.cc-amb-stat-icon--rejected {
+  background: rgba(239, 68, 68, 0.12);
+  color: #EF4444;
+}
+
+.cc-amb-stat-info {
+  display: flex;
+  flex-direction: column;
+}
+
+.cc-amb-stat-label {
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.cc-amb-stat-num {
+  font-family: var(--font-display);
+  font-size: 1.6rem;
+  font-weight: 850;
+  color: var(--text-primary);
+}
+
+.cc-amb-stat-num--pending {
+  color: #F59E0B;
+}
+
+.cc-amb-stat-num--shortlisted {
+  color: #3B82F6;
+}
+
+.cc-amb-stat-num--selected {
+  color: #10B981;
+}
+
+.cc-amb-stat-num--rejected {
+  color: #EF4444;
+}
+
+/* ---------------------------------------------------------
+   3. SEARCH & FILTERS
+   --------------------------------------------------------- */
+.cc-amb-filter-bar {
+  padding: 16px 20px;
+  border-radius: var(--radius-xl);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.cc-amb-search-box {
+  flex: 1;
+  min-width: 260px;
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.cc-amb-search-icon {
+  position: absolute;
+  left: 14px;
+  color: var(--text-muted);
+}
+
+.cc-amb-search-input {
+  width: 100%;
+  padding: 10px 38px 10px 40px;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border-color);
+  background: var(--bg-input, var(--bg-surface));
+  color: var(--text-primary);
+  font-size: 0.9rem;
+  outline: none;
+  transition: all var(--transition-fast);
+}
+
+.cc-amb-search-input:focus {
+  border-color: var(--accent-primary);
+  box-shadow: 0 0 0 3px rgba(0, 163, 255, 0.15);
+}
+
+.cc-amb-clear-btn {
+  position: absolute;
+  right: 12px;
+  background: none;
+  border: none;
+  color: var(--text-muted);
+  cursor: pointer;
+}
+
+.cc-amb-select-filters {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+
+.cc-amb-filter-select-wrap {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.86rem;
+  font-weight: 600;
+  color: var(--text-secondary);
+}
+
+.cc-amb-select {
+  padding: 9px 12px;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border-color);
+  background: var(--bg-input, var(--bg-surface));
+  color: var(--text-primary);
+  font-size: 0.86rem;
+  outline: none;
+  cursor: pointer;
+}
+
+.cc-amb-select:focus {
+  border-color: var(--accent-primary);
+}
+
+/* ---------------------------------------------------------
+   4. APPLICATIONS TABLE
+   --------------------------------------------------------- */
+.cc-amb-table-card {
+  border-radius: var(--radius-xl);
+  overflow: hidden;
+  border: 1px solid var(--border-subtle);
+}
+
+.cc-amb-table-wrapper {
+  overflow-x: auto;
+}
+
+.cc-amb-table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+  font-size: 0.9rem;
+}
+
+.cc-amb-table th {
+  padding: 14px 18px;
+  background: var(--bg-subtle);
+  border-bottom: 1px solid var(--border-color);
+  font-size: 0.8rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--text-muted);
+  white-space: nowrap;
+}
+
+.cc-amb-table td {
+  padding: 16px 18px;
+  border-bottom: 1px solid var(--border-subtle);
+  color: var(--text-primary);
+  vertical-align: middle;
+}
+
+.cc-amb-table tbody tr:hover {
+  background: var(--bg-subtle);
+}
+
+/* Table Cells */
+.cc-amb-id-badge {
+  font-family: var(--font-mono);
+  font-weight: 800;
+  font-size: 0.82rem;
+  color: var(--accent-primary);
+  display: block;
+}
+
+.cc-amb-date {
+  font-size: 0.74rem;
+  color: var(--text-muted);
+}
+
+.cc-amb-candidate-cell {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.cc-amb-candidate-cell strong {
+  font-size: 0.94rem;
+  font-weight: 700;
+}
+
+.cc-amb-contact-sub {
+  font-size: 0.78rem;
+  color: var(--text-muted);
+}
+
+.cc-amb-college-cell {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  max-width: 240px;
+}
+
+.cc-amb-college-name {
+  font-weight: 600;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.cc-amb-branch-sub {
+  font-size: 0.78rem;
+  color: var(--text-muted);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.cc-amb-year-pill {
+  font-size: 0.78rem;
+  font-weight: 700;
+  padding: 3px 8px;
+  border-radius: var(--radius-sm);
+  background: var(--bg-subtle);
+  border: 1px solid var(--border-color);
+  white-space: nowrap;
+}
+
+.cc-amb-iot-badge {
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--accent-primary);
+  background: rgba(0, 163, 255, 0.08);
+  padding: 3px 8px;
+  border-radius: var(--radius-sm);
+  white-space: nowrap;
+}
+
+.cc-amb-reach-pill {
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--text-secondary);
+  white-space: nowrap;
+}
+
+/* Status Badges */
+.cc-amb-status-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 4px 10px;
+  border-radius: var(--radius-sm);
+  font-size: 0.76rem;
+  font-weight: 750;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  white-space: nowrap;
+}
+
+.cc-amb-status--pending {
+  background: rgba(245, 158, 11, 0.15);
+  color: #D97706;
+}
+
+.cc-amb-status--shortlisted {
+  background: rgba(59, 130, 246, 0.15);
+  color: #2563EB;
+}
+
+.cc-amb-status--selected {
+  background: rgba(16, 185, 129, 0.15);
+  color: #059669;
+}
+
+.cc-amb-status--rejected {
+  background: rgba(239, 68, 68, 0.15);
+  color: #DC2626;
+}
+
+/* Action button */
+.cc-amb-view-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 12px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border-color);
+  background: var(--bg-surface);
+  color: var(--text-primary);
+  font-size: 0.82rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all var(--transition-fast);
+}
+
+.cc-amb-view-btn:hover {
+  background: rgba(0, 163, 255, 0.1);
+  border-color: var(--accent-primary);
+  color: var(--accent-primary);
+}
+
+/* Pagination Row */
+.cc-amb-pagination-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 16px 20px;
+  border-top: 1px solid var(--border-subtle);
+  font-size: 0.86rem;
+  color: var(--text-secondary);
+}
+
+.cc-amb-pagination-controls {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.cc-amb-page-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 6px 12px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border-color);
+  background: var(--bg-surface);
+  color: var(--text-primary);
+  font-size: 0.82rem;
+  cursor: pointer;
+}
+
+.cc-amb-page-btn:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+/* Empty & Loading states */
+.cc-amb-loading,
+.cc-amb-empty {
+  padding: 60px 20px;
+  text-align: center;
+  color: var(--text-secondary);
+}
+
+.cc-amb-spinner {
+  width: 36px;
+  height: 36px;
+  border: 3px solid rgba(0, 163, 255, 0.2);
+  border-top-color: var(--accent-primary);
+  border-radius: 50%;
+  margin: 0 auto 16px;
+}
+
+.cc-amb-empty-icon {
+  color: var(--text-muted);
+  margin-bottom: 12px;
+}
+
+/* ---------------------------------------------------------
+   5. DETAIL MODAL STYLES
+   --------------------------------------------------------- */
+.cc-modal-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.65);
+  backdrop-filter: blur(8px);
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+}
+
+.cc-amb-modal {
+  width: 100%;
+  max-width: 820px;
+  max-height: 90vh;
+  display: flex;
+  flex-direction: column;
+  border-radius: var(--radius-2xl);
+  overflow: hidden;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.4);
+  border: 1px solid var(--border-glow);
+}
+
+.cc-amb-modal-header {
+  padding: 20px 26px;
+  border-bottom: 1px solid var(--border-subtle);
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  background: var(--bg-surface);
+}
+
+.cc-amb-modal-id-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 6px;
+}
+
+.cc-amb-modal-id {
+  font-family: var(--font-mono);
+  font-size: 0.95rem;
+  font-weight: 800;
+  color: var(--accent-primary);
+}
+
+.cc-amb-modal-header h3 {
+  font-family: var(--font-display);
+  font-size: 1.5rem;
+  font-weight: 800;
+  color: var(--text-primary);
+  margin-bottom: 2px;
+}
+
+.cc-amb-modal-sub {
+  font-size: 0.8rem;
+  color: var(--text-muted);
+}
+
+.cc-modal-close-btn {
+  background: none;
+  border: none;
+  color: var(--text-muted);
+  cursor: pointer;
+  padding: 6px;
+  border-radius: var(--radius-sm);
+  transition: all var(--transition-fast);
+}
+
+.cc-modal-close-btn:hover {
+  color: var(--text-primary);
+  background: var(--bg-subtle);
+}
+
+.cc-amb-modal-body {
+  padding: 24px 26px;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+/* Status Change Banner inside Modal */
+.cc-amb-status-panel {
+  padding: 16px 20px;
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--border-color);
+  background: var(--bg-subtle);
+  display: flex;
+  align-items: flex-end;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+
+.cc-amb-status-field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.cc-amb-status-field label,
+.cc-amb-notes-field label {
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--text-muted);
+  text-transform: uppercase;
+}
+
+.cc-amb-modal-select {
+  padding: 8px 12px;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border-color);
+  background: var(--bg-surface);
+  color: var(--text-primary);
+  font-weight: 600;
+  font-size: 0.86rem;
+  outline: none;
+}
+
+.cc-amb-notes-field {
+  flex: 1;
+  min-width: 220px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.cc-amb-modal-input {
+  width: 100%;
+  padding: 8px 12px;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border-color);
+  background: var(--bg-surface);
+  color: var(--text-primary);
+  font-size: 0.86rem;
+  outline: none;
+}
+
+.cc-amb-save-status-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 9px 16px;
+  border-radius: var(--radius-md);
+  background: var(--accent-primary);
+  color: #FFFFFF;
+  border: none;
+  font-size: 0.86rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all var(--transition-fast);
+}
+
+.cc-amb-save-status-btn:hover:not(:disabled) {
+  background: #008cdb;
+  transform: translateY(-1px);
+}
+
+/* Modal Detail Sections */
+.cc-amb-detail-sections {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.cc-amb-detail-section {
+  padding: 18px 20px;
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--border-subtle);
+  background: var(--bg-surface);
+}
+
+.cc-amb-detail-heading {
+  font-size: 0.96rem;
+  font-weight: 750;
+  color: var(--accent-primary);
+  margin-bottom: 14px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.cc-amb-grid-2 {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 14px;
+}
+
+.cc-amb-grid-1 {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.cc-amb-field {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.cc-amb-field--full {
+  grid-column: 1 / -1;
+}
+
+.cc-field-label {
+  font-size: 0.76rem;
+  font-weight: 600;
+  color: var(--text-muted);
+  text-transform: uppercase;
+}
+
+.cc-field-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--accent-primary);
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.cc-amb-text-block {
+  background: var(--bg-subtle);
+  border: 1px solid var(--border-subtle);
+  padding: 10px 14px;
+  border-radius: var(--radius-md);
+  font-size: 0.88rem;
+  color: var(--text-primary);
+  line-height: 1.55;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
+.cc-amb-modal-footer {
+  padding: 16px 26px;
+  border-top: 1px solid var(--border-subtle);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: var(--bg-surface);
+}
+
+.cc-amb-modal-footer-info {
+  font-size: 0.78rem;
+  color: var(--text-muted);
+}
+
+/* Responsive adjustments */
+@media (max-width: 1024px) {
+  .cc-amb-stats-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+@media (max-width: 640px) {
+  .cc-amb-stats-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .cc-amb-header-row {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .cc-amb-export-btns {
+    width: 100%;
+  }
+
+  .cc-amb-export-btns button {
+    flex: 1;
+    justify-content: center;
+  }
+
+  .cc-amb-filter-bar {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .cc-amb-select-filters {
+    width: 100%;
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .cc-amb-filter-select-wrap {
+    justify-content: space-between;
+  }
+
+  .cc-amb-status-panel {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .cc-amb-save-status-btn {
+    width: 100%;
+    justify-content: center;
+  }
+
+  .cc-amb-grid-2 {
+    grid-template-columns: 1fr;
+  }
+}

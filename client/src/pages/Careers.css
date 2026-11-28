@@ -1,0 +1,1132 @@
+/* =========================================================
+   UPVOLT CAREERS & CAMPUS AMBASSADOR STYLES
+   ========================================================= */
+
+.cc-careers-page {
+  padding-bottom: 90px;
+}
+
+/* ---------------------------------------------------------
+   1. HERO SECTION
+   --------------------------------------------------------- */
+.cc-careers-hero {
+  padding: 50px 0 70px;
+  position: relative;
+  overflow: hidden;
+}
+
+.cc-careers-hero__container {
+  display: grid;
+  grid-template-columns: 1.15fr 0.85fr;
+  align-items: center;
+  gap: 48px;
+}
+
+.cc-careers-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 14px;
+  border-radius: var(--radius-full);
+  background: rgba(0, 163, 255, 0.1);
+  border: 1px solid rgba(0, 163, 255, 0.3);
+  color: var(--accent-primary);
+  font-size: 0.82rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  margin-bottom: 20px;
+}
+
+.cc-badge-sparkle {
+  color: #F59E0B;
+}
+
+.cc-careers-hero__title {
+  font-family: var(--font-display);
+  font-size: 2.85rem;
+  font-weight: 850;
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+  color: var(--text-primary);
+  margin-bottom: 16px;
+}
+
+.cc-careers-hero__subheading {
+  font-size: 1.22rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  line-height: 1.45;
+  margin-bottom: 14px;
+}
+
+.cc-careers-hero__desc {
+  font-size: 1rem;
+  color: var(--text-secondary);
+  line-height: 1.65;
+  margin-bottom: 28px;
+  max-width: 580px;
+}
+
+.cc-careers-hero__ctas {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  flex-wrap: wrap;
+  margin-bottom: 36px;
+}
+
+.cc-hero-apply-btn {
+  box-shadow: 0 4px 18px rgba(0, 163, 255, 0.35);
+  font-weight: 700;
+  padding: 12px 24px;
+}
+
+.cc-hero-benefits-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 12px 20px;
+  border-radius: var(--radius-md);
+  font-size: 0.94rem;
+  font-weight: 600;
+  color: var(--text-primary);
+  border: 1px solid var(--border-color);
+  background: var(--bg-surface);
+  cursor: pointer;
+  transition: all var(--transition-fast);
+}
+
+.cc-hero-benefits-btn:hover {
+  background: var(--bg-subtle);
+  border-color: var(--accent-primary);
+  color: var(--accent-primary);
+}
+
+/* Quick Highlights Strip */
+.cc-careers-highlights {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 14px;
+  padding-top: 22px;
+  border-top: 1px solid var(--border-subtle);
+}
+
+.cc-highlight-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.cc-highlight-icon {
+  width: 38px;
+  height: 38px;
+  border-radius: var(--radius-md);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.cc-highlight-icon--blue {
+  background: rgba(0, 163, 255, 0.12);
+  color: #00A3FF;
+}
+
+.cc-highlight-icon--purple {
+  background: rgba(168, 85, 247, 0.12);
+  color: #A855F7;
+}
+
+.cc-highlight-icon--green {
+  background: rgba(34, 197, 94, 0.12);
+  color: #22C55E;
+}
+
+.cc-highlight-icon--amber {
+  background: rgba(245, 158, 11, 0.12);
+  color: #F59E0B;
+}
+
+.cc-highlight-item strong {
+  display: block;
+  font-size: 0.88rem;
+  font-weight: 700;
+  color: var(--text-primary);
+}
+
+.cc-highlight-item span {
+  font-size: 0.78rem;
+  color: var(--text-muted);
+}
+
+/* Hero Visual & Floating Cards */
+.cc-careers-hero__visual {
+  position: relative;
+}
+
+.cc-hero-image-wrapper {
+  position: relative;
+  border-radius: var(--radius-2xl);
+  overflow: hidden;
+  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.18);
+  border: 1px solid var(--border-glow);
+}
+
+.cc-hero-img {
+  width: 100%;
+  height: 480px;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.6s ease;
+}
+
+.cc-hero-image-wrapper:hover .cc-hero-img {
+  transform: scale(1.02);
+}
+
+.cc-hero-image-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(0, 0, 0, 0) 50%, rgba(10, 15, 30, 0.75) 100%);
+  display: flex;
+  align-items: flex-end;
+  padding: 20px;
+}
+
+.cc-hero-floating-stat {
+  position: absolute;
+  padding: 10px 16px;
+  border-radius: var(--radius-lg);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  backdrop-filter: blur(16px);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.25);
+}
+
+.cc-hero-floating-stat--left {
+  bottom: 24px;
+  left: 20px;
+}
+
+.cc-hero-floating-stat--right {
+  top: 24px;
+  right: 20px;
+}
+
+.cc-float-icon {
+  color: var(--accent-primary);
+}
+
+.cc-float-icon--green {
+  color: #22C55E;
+}
+
+.cc-float-label {
+  display: block;
+  font-size: 0.72rem;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  font-weight: 700;
+  letter-spacing: 0.05em;
+}
+
+.cc-hero-floating-stat strong {
+  font-size: 0.88rem;
+  color: var(--text-primary);
+  font-weight: 700;
+}
+
+/* ---------------------------------------------------------
+   GLOBAL SECTION HEADERS
+   --------------------------------------------------------- */
+.cc-careers-section {
+  padding: 70px 0;
+}
+
+.cc-section-header {
+  text-align: center;
+  max-width: 740px;
+  margin: 0 auto 48px;
+}
+
+.cc-section-tag {
+  display: inline-block;
+  font-size: 0.78rem;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+  color: var(--accent-primary);
+  text-transform: uppercase;
+  margin-bottom: 10px;
+}
+
+.cc-section-title {
+  font-family: var(--font-display);
+  font-size: 2.3rem;
+  font-weight: 800;
+  color: var(--text-primary);
+  line-height: 1.25;
+  margin-bottom: 12px;
+}
+
+.cc-section-subtitle {
+  font-size: 1.02rem;
+  color: var(--text-secondary);
+  line-height: 1.6;
+}
+
+/* ---------------------------------------------------------
+   2. BENEFITS SECTION
+   --------------------------------------------------------- */
+.cc-benefits-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+  margin-bottom: 28px;
+}
+
+.cc-benefit-card {
+  padding: 30px;
+  border-radius: var(--radius-xl);
+  border: 1px solid var(--border-subtle);
+  transition: all var(--transition-fast);
+  display: flex;
+  flex-direction: column;
+}
+
+.cc-benefit-card:hover {
+  transform: translateY(-4px);
+  border-color: var(--accent-primary);
+  box-shadow: 0 12px 30px rgba(0, 163, 255, 0.12);
+}
+
+.cc-benefit-card--featured {
+  grid-column: span 3;
+  background: linear-gradient(135deg, rgba(0, 163, 255, 0.06) 0%, rgba(168, 85, 247, 0.06) 100%);
+  border-color: rgba(0, 163, 255, 0.25);
+}
+
+.cc-benefit-icon-box {
+  width: 52px;
+  height: 52px;
+  border-radius: var(--radius-lg);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 20px;
+}
+
+.cc-benefit-icon-box--blue {
+  background: rgba(0, 163, 255, 0.15);
+  color: #00A3FF;
+}
+
+.cc-benefit-icon-box--amber {
+  background: rgba(245, 158, 11, 0.15);
+  color: #F59E0B;
+}
+
+.cc-benefit-icon-box--purple {
+  background: rgba(168, 85, 247, 0.15);
+  color: #A855F7;
+}
+
+.cc-benefit-icon-box--emerald {
+  background: rgba(16, 185, 129, 0.15);
+  color: #10B981;
+}
+
+.cc-benefit-icon-box--cyan {
+  background: rgba(6, 182, 212, 0.15);
+  color: #06B6D4;
+}
+
+.cc-benefit-icon-box--pink {
+  background: rgba(236, 72, 153, 0.15);
+  color: #EC4899;
+}
+
+.cc-benefit-icon-box--indigo {
+  background: rgba(99, 102, 241, 0.15);
+  color: #6366F1;
+}
+
+.cc-benefit-title {
+  font-family: var(--font-display);
+  font-size: 1.25rem;
+  font-weight: 750;
+  color: var(--text-primary);
+  margin-bottom: 10px;
+}
+
+.cc-benefit-desc {
+  font-size: 0.92rem;
+  color: var(--text-secondary);
+  line-height: 1.6;
+}
+
+.cc-benefits-disclaimer {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 14px 20px;
+  border-radius: var(--radius-lg);
+  background: var(--bg-subtle);
+  border: 1px solid var(--border-subtle);
+  font-size: 0.84rem;
+  color: var(--text-muted);
+  line-height: 1.5;
+}
+
+.cc-benefits-disclaimer strong {
+  color: var(--text-primary);
+}
+
+/* ---------------------------------------------------------
+   3. RESPONSIBILITIES SECTION
+   --------------------------------------------------------- */
+.cc-responsibilities-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 20px;
+}
+
+.cc-role-card {
+  padding: 26px 24px;
+  border-radius: var(--radius-xl);
+  position: relative;
+  transition: all var(--transition-fast);
+  border: 1px solid var(--border-subtle);
+}
+
+.cc-role-card:hover {
+  transform: translateY(-3px);
+  border-color: var(--accent-primary);
+}
+
+.cc-role-number {
+  position: absolute;
+  top: 18px;
+  right: 20px;
+  font-family: var(--font-mono);
+  font-size: 1.4rem;
+  font-weight: 800;
+  color: var(--border-color);
+  opacity: 0.6;
+}
+
+.cc-role-icon {
+  width: 44px;
+  height: 44px;
+  border-radius: var(--radius-md);
+  background: rgba(0, 163, 255, 0.12);
+  color: var(--accent-primary);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 16px;
+}
+
+.cc-role-card h4 {
+  font-size: 1.12rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  margin-bottom: 8px;
+}
+
+.cc-role-card p {
+  font-size: 0.9rem;
+  color: var(--text-secondary);
+  line-height: 1.55;
+}
+
+/* ---------------------------------------------------------
+   4. ELIGIBILITY & SELECTION PROCESS
+   --------------------------------------------------------- */
+.cc-dual-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 50px;
+  align-items: start;
+}
+
+.cc-dual-col {
+  padding: 36px;
+  border-radius: var(--radius-2xl);
+  background: var(--bg-surface);
+  border: 1px solid var(--border-color);
+}
+
+.cc-dual-title {
+  font-family: var(--font-display);
+  font-size: 1.85rem;
+  font-weight: 800;
+  color: var(--text-primary);
+  margin: 8px 0 12px;
+}
+
+.cc-dual-subtitle {
+  font-size: 0.95rem;
+  color: var(--text-secondary);
+  line-height: 1.6;
+  margin-bottom: 26px;
+}
+
+.cc-eligibility-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.cc-eligibility-list li {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+}
+
+.cc-check-icon {
+  color: #22C55E;
+  margin-top: 2px;
+  flex-shrink: 0;
+}
+
+.cc-eligibility-list strong {
+  display: block;
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  margin-bottom: 2px;
+}
+
+.cc-eligibility-list span {
+  font-size: 0.86rem;
+  color: var(--text-secondary);
+  line-height: 1.45;
+}
+
+/* Process Timeline */
+.cc-process-timeline {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  position: relative;
+}
+
+.cc-process-step {
+  display: flex;
+  align-items: flex-start;
+  gap: 16px;
+  position: relative;
+}
+
+.cc-process-step__number {
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  background: var(--accent-primary);
+  color: #FFFFFF;
+  font-family: var(--font-mono);
+  font-size: 0.95rem;
+  font-weight: 800;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  box-shadow: 0 0 12px rgba(0, 163, 255, 0.4);
+}
+
+.cc-process-step__content h4 {
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  margin-bottom: 4px;
+}
+
+.cc-process-step__content p {
+  font-size: 0.88rem;
+  color: var(--text-secondary);
+  line-height: 1.5;
+}
+
+/* ---------------------------------------------------------
+   5. REGISTRATION FORM STYLES
+   --------------------------------------------------------- */
+.cc-form-section {
+  padding-top: 40px;
+}
+
+.cc-form-card {
+  max-width: 860px;
+  margin: 0 auto;
+  padding: 40px;
+  border-radius: var(--radius-2xl);
+  border: 1px solid var(--border-glow);
+  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.15);
+}
+
+/* Form Stepper / Navigation Tabs */
+.cc-form-stepper {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding-bottom: 24px;
+  margin-bottom: 30px;
+  border-bottom: 1px solid var(--border-subtle);
+  overflow-x: auto;
+}
+
+.cc-stepper-btn {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  padding: 8px 12px;
+  border-radius: var(--radius-md);
+  color: var(--text-muted);
+  font-size: 0.85rem;
+  font-weight: 600;
+  white-space: nowrap;
+  transition: all var(--transition-fast);
+}
+
+.cc-step-num {
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: var(--bg-subtle);
+  border: 1px solid var(--border-color);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.75rem;
+  font-weight: 700;
+}
+
+.cc-stepper-btn--active {
+  color: var(--accent-primary);
+  background: rgba(0, 163, 255, 0.08);
+}
+
+.cc-stepper-btn--active .cc-step-num {
+  background: var(--accent-primary);
+  border-color: var(--accent-primary);
+  color: #FFFFFF;
+}
+
+.cc-stepper-btn--done .cc-step-num {
+  background: #22C55E;
+  border-color: #22C55E;
+  color: #FFFFFF;
+}
+
+/* Step Content */
+.cc-step-heading-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 24px;
+}
+
+.cc-step-badge {
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: var(--accent-primary);
+  background: rgba(0, 163, 255, 0.12);
+  padding: 4px 10px;
+  border-radius: var(--radius-sm);
+  text-transform: uppercase;
+}
+
+.cc-step-heading-row h3 {
+  font-family: var(--font-display);
+  font-size: 1.45rem;
+  font-weight: 800;
+  color: var(--text-primary);
+}
+
+.cc-form-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 20px;
+}
+
+.cc-form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.cc-form-group--full {
+  grid-column: 1 / -1;
+}
+
+.cc-form-label {
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.cc-req {
+  color: #EF4444;
+  margin-left: 2px;
+}
+
+.cc-input-wrap {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.cc-input-icon {
+  position: absolute;
+  left: 14px;
+  color: var(--text-muted);
+  pointer-events: none;
+}
+
+.cc-input-wrap .cc-form-input {
+  padding-left: 42px;
+}
+
+.cc-form-input,
+.cc-form-select,
+.cc-form-textarea {
+  width: 100%;
+  padding: 12px 14px;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border-color);
+  background: var(--bg-input, var(--bg-surface));
+  color: var(--text-primary);
+  font-size: 0.92rem;
+  transition: all var(--transition-fast);
+  outline: none;
+  box-sizing: border-box;
+}
+
+.cc-form-input:focus,
+.cc-form-select:focus,
+.cc-form-textarea:focus {
+  border-color: var(--accent-primary);
+  box-shadow: 0 0 0 3px rgba(0, 163, 255, 0.18);
+}
+
+.cc-form-textarea {
+  resize: vertical;
+  line-height: 1.5;
+}
+
+/* Radio Group as selectable pills */
+.cc-radio-group {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 4px;
+}
+
+.cc-radio-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 14px;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border-color);
+  background: var(--bg-surface);
+  cursor: pointer;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--text-secondary);
+  transition: all var(--transition-fast);
+  user-select: none;
+}
+
+.cc-radio-pill input {
+  display: none;
+}
+
+.cc-radio-pill:hover {
+  background: var(--bg-subtle);
+  border-color: var(--border-glow);
+}
+
+.cc-radio-pill--active {
+  background: rgba(0, 163, 255, 0.12);
+  border-color: var(--accent-primary);
+  color: var(--accent-primary);
+  box-shadow: 0 0 10px rgba(0, 163, 255, 0.2);
+}
+
+/* Checkbox */
+.cc-checkbox-group {
+  margin-top: 10px;
+}
+
+.cc-checkbox-label {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  cursor: pointer;
+}
+
+.cc-checkbox-input {
+  width: 18px;
+  height: 18px;
+  margin-top: 3px;
+  accent-color: var(--accent-primary);
+  cursor: pointer;
+}
+
+.cc-checkbox-text {
+  font-size: 0.86rem;
+  color: var(--text-secondary);
+  line-height: 1.5;
+}
+
+/* Step Actions */
+.cc-step-actions {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 12px;
+  margin-top: 32px;
+  padding-top: 20px;
+  border-top: 1px solid var(--border-subtle);
+}
+
+.cc-submit-app-btn {
+  box-shadow: 0 4px 18px rgba(0, 163, 255, 0.4);
+  font-weight: 750;
+  font-size: 1rem;
+  padding: 12px 28px;
+}
+
+/* Alert error */
+.cc-form-alert {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 16px;
+  border-radius: var(--radius-md);
+  margin-bottom: 24px;
+  font-size: 0.88rem;
+  font-weight: 600;
+}
+
+.cc-form-alert--error {
+  background: rgba(239, 68, 68, 0.1);
+  border: 1px solid rgba(239, 68, 68, 0.3);
+  color: #EF4444;
+}
+
+/* ---------------------------------------------------------
+   SUCCESS SCREEN
+   --------------------------------------------------------- */
+.cc-application-success {
+  text-align: center;
+  padding: 30px 10px;
+}
+
+.cc-success-badge-icon {
+  width: 76px;
+  height: 76px;
+  border-radius: 50%;
+  background: rgba(34, 197, 94, 0.15);
+  color: #22C55E;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto 20px;
+  box-shadow: 0 0 24px rgba(34, 197, 94, 0.35);
+}
+
+.cc-success-title {
+  font-family: var(--font-display);
+  font-size: 2rem;
+  font-weight: 800;
+  color: var(--text-primary);
+  margin-bottom: 12px;
+}
+
+.cc-success-sub {
+  font-size: 1.05rem;
+  color: var(--text-primary);
+  margin-bottom: 8px;
+}
+
+.cc-success-note {
+  font-size: 0.95rem;
+  color: var(--text-secondary);
+  max-width: 600px;
+  margin: 0 auto 28px;
+  line-height: 1.6;
+}
+
+.cc-success-id-box {
+  background: var(--bg-subtle);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-lg);
+  padding: 16px 24px;
+  display: inline-block;
+  margin-bottom: 32px;
+}
+
+.cc-success-id-label {
+  display: block;
+  font-size: 0.78rem;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  margin-bottom: 6px;
+}
+
+.cc-success-id-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.cc-success-id-val {
+  font-family: var(--font-mono);
+  font-size: 1.35rem;
+  font-weight: 800;
+  color: var(--accent-primary);
+  letter-spacing: 0.04em;
+}
+
+.cc-copy-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: var(--bg-surface);
+  border: 1px solid var(--border-color);
+  padding: 6px 12px;
+  border-radius: var(--radius-sm);
+  color: var(--text-primary);
+  font-size: 0.8rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all var(--transition-fast);
+}
+
+.cc-copy-btn:hover {
+  border-color: var(--accent-primary);
+  color: var(--accent-primary);
+}
+
+.cc-success-actions {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+
+/* ---------------------------------------------------------
+   6. INTERNSHIP SECTION
+   --------------------------------------------------------- */
+.cc-internship-section {
+  padding-top: 20px;
+}
+
+.cc-internship-card {
+  display: grid;
+  grid-template-columns: 1.2fr 0.8fr;
+  align-items: center;
+  gap: 40px;
+  padding: 48px;
+  border-radius: var(--radius-2xl);
+  border: 1px solid rgba(0, 163, 255, 0.25);
+  background: linear-gradient(135deg, rgba(15, 23, 42, 0.7) 0%, rgba(10, 25, 47, 0.7) 100%);
+  position: relative;
+  overflow: hidden;
+}
+
+.cc-internship-title {
+  font-family: var(--font-display);
+  font-size: 2.1rem;
+  font-weight: 800;
+  color: var(--text-primary);
+  margin: 10px 0 14px;
+}
+
+.cc-internship-desc {
+  font-size: 1rem;
+  color: var(--text-secondary);
+  line-height: 1.65;
+  margin-bottom: 24px;
+  max-width: 580px;
+}
+
+.cc-internship-cta-row {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.cc-internship-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  width: fit-content;
+  padding: 12px 24px;
+  box-shadow: 0 4px 16px rgba(0, 163, 255, 0.3);
+}
+
+.cc-internship-email-note {
+  font-size: 0.86rem;
+  color: var(--text-muted);
+}
+
+.cc-link-highlight {
+  color: var(--accent-primary);
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.cc-internship-visual {
+  border-radius: var(--radius-xl);
+  overflow: hidden;
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.2);
+}
+
+.cc-internship-img {
+  width: 100%;
+  height: 280px;
+  object-fit: cover;
+  display: block;
+}
+
+/* ---------------------------------------------------------
+   RESPONSIVE DESIGN BREAKPOINTS
+   --------------------------------------------------------- */
+@media (max-width: 1024px) {
+  .cc-careers-hero__container {
+    grid-template-columns: 1fr;
+    gap: 40px;
+  }
+
+  .cc-hero-img {
+    height: 380px;
+  }
+
+  .cc-benefits-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .cc-benefit-card--featured {
+    grid-column: span 2;
+  }
+
+  .cc-dual-grid {
+    grid-template-columns: 1fr;
+    gap: 30px;
+  }
+
+  .cc-internship-card {
+    grid-template-columns: 1fr;
+  }
+
+  .cc-internship-visual {
+    order: -1;
+  }
+
+  .cc-internship-img {
+    height: 220px;
+  }
+}
+
+@media (max-width: 640px) {
+  .cc-careers-hero {
+    padding: 30px 0 50px;
+  }
+
+  .cc-careers-hero__title {
+    font-size: 2.1rem;
+  }
+
+  .cc-careers-hero__subheading {
+    font-size: 1.05rem;
+  }
+
+  .cc-careers-hero__ctas {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .cc-careers-hero__ctas button,
+  .cc-careers-hero__ctas a {
+    width: 100%;
+    justify-content: center;
+  }
+
+  .cc-careers-highlights {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+
+  .cc-hero-img {
+    height: 260px;
+  }
+
+  .cc-hero-floating-stat {
+    position: static;
+    margin-bottom: 8px;
+  }
+
+  .cc-hero-image-overlay {
+    display: none;
+  }
+
+  .cc-section-title {
+    font-size: 1.8rem;
+  }
+
+  .cc-benefits-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .cc-benefit-card--featured {
+    grid-column: span 1;
+  }
+
+  .cc-form-card {
+    padding: 24px 16px;
+  }
+
+  .cc-form-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .cc-form-stepper {
+    justify-content: flex-start;
+  }
+
+  .cc-dual-col {
+    padding: 24px 18px;
+  }
+
+  .cc-step-actions {
+    flex-direction: column-reverse;
+  }
+
+  .cc-step-actions button {
+    width: 100%;
+  }
+
+  .cc-internship-card {
+    padding: 28px 18px;
+  }
+
+  .cc-internship-title {
+    font-size: 1.6rem;
+  }
+}

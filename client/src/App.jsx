@@ -73,6 +73,7 @@ const ShippingPolicy = React.lazy(() => import('./pages/ShippingPolicy').then(m 
 const RefundPolicy = React.lazy(() => import('./pages/RefundPolicy').then(m => ({ default: m.RefundPolicy })));
 const PrivacyPolicy = React.lazy(() => import('./pages/PrivacyPolicy').then(m => ({ default: m.PrivacyPolicy })));
 const Terms = React.lazy(() => import('./pages/Terms').then(m => ({ default: m.Terms })));
+const Careers = React.lazy(() => import('./pages/Careers').then(m => ({ default: m.Careers })));
 
 const RouteLoadingFallback = () => (
   <div style={{ minHeight: '60vh', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
@@ -113,6 +114,8 @@ export function App() {
                       <Route path="/wishlist" element={<Wishlist />} />
                       <Route path="/orders" element={<Orders />} />
                       <Route path="/about" element={<About />} />
+                      <Route path="/careers" element={<Careers />} />
+                      <Route path="/ambassadors" element={<Careers />} />
                       <Route path="/contact" element={<Contact />} />
                       <Route path="/login" element={<Auth />} />
                       <Route path="/register" element={<Auth />} />
