@@ -71,7 +71,7 @@ export const Contact = () => {
                 alignItems: 'center',
                 justifyContent: 'space-between'
               }}>
-                <span>⚡ Priority Direct Buying Lines:</span>
+                <span>⚡ Direct Buying &amp; Help Lines:</span>
                 <span style={{ color: 'var(--color-whatsapp)', fontSize: '0.72rem', fontWeight: 600 }}>1-Click WhatsApp</span>
               </div>
 

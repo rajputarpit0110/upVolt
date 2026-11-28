@@ -10,22 +10,20 @@ export const PRIORITY_BUYING_NUMBERS = [
   {
     raw: '917754804455',
     display: '+91 77548 04455',
-    tag: 'Priority 1',
-    isFounder: true
+    label: 'Direct Support 1',
+    tag: 'WhatsApp'
   },
   {
     raw: '919651724906',
     display: '+91 96517 24906',
-    label: 'Direct Order 1',
-    tag: 'Priority 2',
-    isFounder: false
+    label: 'Direct Support 2',
+    tag: 'WhatsApp'
   },
   {
     raw: '918077452474',
     display: '+91 80774 52474',
-    label: 'Direct Order 2',
-    tag: 'Priority 3',
-    isFounder: false
+    label: 'Direct Support 3',
+    tag: 'WhatsApp'
   }
 ];
 

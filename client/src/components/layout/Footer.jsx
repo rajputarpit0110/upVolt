@@ -71,10 +71,10 @@ export const Footer = () => {
                     target="_blank"
                     rel="noopener noreferrer"
                     style={{ display: 'inline-flex', alignItems: 'center', gap: 6 }}
-                    title={`Buy components via ${line.label}`}
+                    title={`Chat on WhatsApp: ${line.display}`}
                   >
                     <WhatsAppIcon size={14} color="#25D366" />
-                    <span>{line.display} <span style={{ fontSize: '0.72rem', opacity: 0.75 }}>({idx === 0 ? 'Founder' : `P${idx + 1}`})</span></span>
+                    <span>{line.display}</span>
                   </a>
                 </li>
               ))}
