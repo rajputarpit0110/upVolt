@@ -202,8 +202,15 @@
   align-items: center;
   gap: 10px;
   backdrop-filter: blur(16px);
+  background: rgba(255, 255, 255, 0.92);
+  border: 1px solid rgba(0, 163, 255, 0.22);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.15);
+}
+
+[data-theme="dark"] .cc-hero-floating-stat {
+  background: rgba(15, 23, 42, 0.85);
   border: 1px solid rgba(255, 255, 255, 0.15);
-  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.25);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
 }
 
 .cc-hero-floating-stat--left {
@@ -944,9 +951,13 @@
   padding: 48px;
   border-radius: var(--radius-2xl);
   border: 1px solid rgba(0, 163, 255, 0.25);
-  background: linear-gradient(135deg, rgba(15, 23, 42, 0.7) 0%, rgba(10, 25, 47, 0.7) 100%);
+  background: linear-gradient(135deg, rgba(0, 163, 255, 0.06) 0%, rgba(59, 130, 246, 0.04) 100%);
   position: relative;
   overflow: hidden;
+}
+
+[data-theme="dark"] .cc-internship-card {
+  background: linear-gradient(135deg, rgba(15, 23, 42, 0.75) 0%, rgba(10, 25, 47, 0.75) 100%);
 }
 
 .cc-internship-title {
