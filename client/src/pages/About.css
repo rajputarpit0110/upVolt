@@ -169,10 +169,24 @@
     width: 100%;
   }
 
+  .cc-about-cta-link .cc-btn,
   .cc-about-cta-link button {
     width: 100%;
+    max-width: 100%;
+    box-sizing: border-box;
     justify-content: center;
-    font-size: 0.88rem;
-    padding: 12px 14px;
+    font-size: 0.76rem;
+    padding: 11px 12px;
+    gap: 6px;
+    white-space: normal;
+    text-align: center;
+    line-height: 1.25;
+  }
+
+  .cc-about-cta-link .cc-btn svg,
+  .cc-about-cta-link button svg {
+    flex-shrink: 0;
+    width: 16px;
+    height: 16px;
   }
 }
