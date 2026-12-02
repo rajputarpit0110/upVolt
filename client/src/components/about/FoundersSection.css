@@ -493,14 +493,84 @@
 }
 
 @media (max-width: 640px) {
+  .cc-founders-section {
+    padding: 28px 0 40px;
+  }
+
+  .cc-pano-header {
+    margin-bottom: 34px;
+  }
+
+  .cc-pano-showcase {
+    gap: 36px;
+  }
+
   .cc-pano-profile--founder,
   .cc-pano-profile--cofounder {
     flex-direction: column;
     text-align: center;
+    gap: 20px;
+  }
+
+  .cc-pano-arch-wrap {
+    margin: 14px auto 10px;
+    padding: 8px;
+  }
+
+  .cc-pano-arch-frame {
+    width: 185px;
+    height: 255px;
+  }
+
+  .cc-pano-slogan-box--left {
+    left: -10px;
+    top: -16px;
+  }
+
+  .cc-pano-slogan-box--right {
+    right: -10px;
+    top: -16px;
+  }
+
+  .cc-pano-slogan-text {
+    font-size: 1.05rem;
+    max-width: 82px;
+  }
+
+  .cc-pano-floating-card {
+    width: 175px;
+    padding: 10px 12px;
+    bottom: -10px;
+  }
+
+  .cc-pano-floating-card--left,
+  .cc-pano-floating-card--right {
+    left: 50%;
+    right: auto;
+    transform: translateX(-50%);
+  }
+
+  .cc-pano-center-seal {
+    width: 96px;
+    height: 96px;
+    margin: 0 auto;
+  }
+
+  .cc-pano-seal-text {
+    font-size: 1.15rem;
+  }
+
+  .cc-pano-name {
+    font-size: 1.55rem;
+  }
+
+  .cc-pano-role {
+    font-size: 0.94rem;
   }
 
   .cc-pano-bio {
     max-width: 100%;
+    font-size: 0.9rem;
   }
 
   .cc-pano-stats-row {
@@ -512,11 +582,11 @@
   }
 
   .cc-pano-title {
-    font-size: 2.1rem;
+    font-size: 1.9rem;
   }
 
   .cc-pano-title-script {
-    font-size: 2.6rem;
+    font-size: 2.3rem;
   }
 }
 

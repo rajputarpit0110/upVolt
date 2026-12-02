@@ -1,0 +1,178 @@
+/* =========================================================
+   ABOUT PAGE RESPONSIVE STYLES
+   ========================================================= */
+
+.cc-about-page {
+  padding: 40px 0 80px;
+}
+
+.cc-about-hero {
+  max-width: 840px;
+  margin: 0 auto 50px;
+  text-align: center;
+}
+
+.cc-about-eyebrow {
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: var(--accent-primary);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+
+.cc-about-title {
+  font-size: 2.8rem;
+  font-weight: 800;
+  line-height: 1.18;
+  margin-top: 10px;
+  margin-bottom: 16px;
+}
+
+.cc-about-subtitle {
+  font-size: 1.1rem;
+  color: var(--text-secondary);
+  line-height: 1.6;
+}
+
+.cc-about-cards-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 24px;
+  margin-bottom: 40px;
+}
+
+.cc-about-card {
+  padding: 36px;
+  border-radius: var(--radius-xl);
+}
+
+.cc-about-card__icon {
+  width: 44px;
+  height: 44px;
+  border-radius: var(--radius-md);
+  background: var(--bg-subtle);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 16px;
+}
+
+.cc-about-card__icon--blue {
+  color: var(--accent-primary);
+}
+
+.cc-about-card__icon--green {
+  color: #22C55E;
+}
+
+.cc-about-card__icon--purple {
+  color: #A855F7;
+}
+
+.cc-about-card h3 {
+  font-size: 1.3rem;
+  margin-bottom: 10px;
+}
+
+.cc-about-card p {
+  color: var(--text-secondary);
+  font-size: 0.95rem;
+  line-height: 1.6;
+}
+
+.cc-about-cta {
+  padding: 40px;
+  border-radius: var(--radius-xl);
+  text-align: center;
+  margin-top: 40px;
+}
+
+.cc-about-cta h2 {
+  font-size: 1.8rem;
+  margin-bottom: 12px;
+}
+
+.cc-about-cta p {
+  color: var(--text-secondary);
+  max-width: 600px;
+  margin: 0 auto 24px;
+  line-height: 1.55;
+}
+
+.cc-about-cta-link {
+  display: inline-block;
+}
+
+/* Tablet */
+@media (max-width: 960px) {
+  .cc-about-cards-grid {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+}
+
+/* Mobile */
+@media (max-width: 640px) {
+  .cc-about-page {
+    padding: 24px 0 56px;
+  }
+
+  .cc-about-hero {
+    margin-bottom: 28px;
+  }
+
+  .cc-about-title {
+    font-size: 1.8rem;
+    margin-bottom: 12px;
+  }
+
+  .cc-about-subtitle {
+    font-size: 0.95rem;
+    line-height: 1.55;
+  }
+
+  .cc-about-cards-grid {
+    gap: 14px;
+    margin-bottom: 24px;
+  }
+
+  .cc-about-card {
+    padding: 22px 18px;
+    border-radius: var(--radius-lg);
+  }
+
+  .cc-about-card h3 {
+    font-size: 1.15rem;
+  }
+
+  .cc-about-card p {
+    font-size: 0.9rem;
+  }
+
+  .cc-about-cta {
+    padding: 26px 18px;
+    margin-top: 24px;
+    border-radius: var(--radius-lg);
+  }
+
+  .cc-about-cta h2 {
+    font-size: 1.4rem;
+  }
+
+  .cc-about-cta p {
+    font-size: 0.9rem;
+    margin-bottom: 20px;
+  }
+
+  .cc-about-cta-link {
+    display: block;
+    width: 100%;
+  }
+
+  .cc-about-cta-link button {
+    width: 100%;
+    justify-content: center;
+    font-size: 0.88rem;
+    padding: 12px 14px;
+  }
+}
