@@ -1,7 +1,7 @@
 import React from 'react';
-import { FOUNDERS } from '../../data/foundersData';
+import { FOUNDERS, CORE_TEAM } from '../../data/foundersData';
 import { LinkedInIcon, GitHubIcon, TwitterXIcon, InstagramIcon } from '../common/SocialIcons';
-import { Crown, Users, Mail } from 'lucide-react';
+import { Crown, Users, Mail, Sparkles } from 'lucide-react';
 import './FoundersSection.css';
 
 export const FoundersSection = () => {
@@ -284,6 +284,35 @@ export const FoundersSection = () => {
               )}
             </div>
           </div>
+        </div>
+      </div>
+
+      {/* ================= CORE TEAM MEMBERS ================= */}
+      <div className="cc-core-team-wrap">
+        <div className="cc-core-team-header">
+          <span className="cc-pano-eyebrow">— CORE TEAM —</span>
+          <h3 className="cc-core-team-title">Core Team Members</h3>
+          <p className="cc-core-team-subtitle">
+            Powering upVolt's campus operations, hardware quality, and student maker community.
+          </p>
+        </div>
+
+        <div className="cc-core-team-grid">
+          {CORE_TEAM.map((member) => (
+            <div key={member.id} className={`cc-core-member-card glass-panel cc-core-member-card--${member.theme}`}>
+              <div className={`cc-core-avatar cc-core-avatar--${member.theme}`}>
+                <span>{member.initials}</span>
+              </div>
+              <div className="cc-core-info">
+                <span className="cc-core-badge">
+                  <Sparkles size={12} />
+                  <span>Core Team</span>
+                </span>
+                <h4 className="cc-core-name">{member.name}</h4>
+                <p className="cc-core-role">{member.role}</p>
+              </div>
+            </div>
+          ))}
         </div>
       </div>
     </section>

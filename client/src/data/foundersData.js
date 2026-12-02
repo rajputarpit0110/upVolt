@@ -49,3 +49,27 @@ export const FOUNDERS = [
     profileUrl: 'https://www.linkedin.com/in/arpit-rajput-272296365/'
   }
 ];
+
+export const CORE_TEAM = [
+  {
+    id: 'core-harsh',
+    name: 'Harsh Kumar',
+    initials: 'HK',
+    role: 'Core Team Member',
+    theme: 'blue'
+  },
+  {
+    id: 'core-kushagra',
+    name: 'Kushagra Verma',
+    initials: 'KV',
+    role: 'Core Team Member',
+    theme: 'purple'
+  },
+  {
+    id: 'core-prince',
+    name: 'Prince',
+    initials: 'P',
+    role: 'Core Team Member',
+    theme: 'emerald'
+  }
+];

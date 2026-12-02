@@ -519,3 +519,155 @@
     font-size: 2.6rem;
   }
 }
+
+/* =========================================================
+   CORE TEAM MEMBERS GRID
+   ========================================================= */
+.cc-core-team-wrap {
+  max-width: 1060px;
+  margin: 68px auto 0;
+  padding-top: 48px;
+  border-top: 1px solid var(--border-subtle);
+}
+
+.cc-core-team-header {
+  text-align: center;
+  margin-bottom: 36px;
+}
+
+.cc-core-team-title {
+  font-family: var(--font-display);
+  font-size: 2rem;
+  font-weight: 800;
+  color: var(--text-primary);
+  margin-bottom: 8px;
+}
+
+.cc-core-team-subtitle {
+  font-size: 0.96rem;
+  color: var(--text-secondary);
+}
+
+.cc-core-team-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 22px;
+}
+
+.cc-core-member-card {
+  padding: 26px 24px;
+  border-radius: var(--radius-xl);
+  border: 1px solid var(--border-subtle);
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  transition: all var(--transition-fast);
+}
+
+.cc-core-member-card:hover {
+  transform: translateY(-4px);
+  border-color: var(--accent-primary);
+  box-shadow: 0 12px 28px rgba(0, 163, 255, 0.12);
+}
+
+.cc-core-avatar {
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-display);
+  font-size: 1.35rem;
+  font-weight: 800;
+  flex-shrink: 0;
+  letter-spacing: 0.03em;
+}
+
+.cc-core-avatar--blue {
+  background: linear-gradient(135deg, rgba(0, 163, 255, 0.18), rgba(37, 99, 235, 0.28));
+  color: #0284C7;
+  border: 1px solid rgba(0, 163, 255, 0.35);
+}
+
+[data-theme="dark"] .cc-core-avatar--blue {
+  color: #38BDF8;
+}
+
+.cc-core-avatar--purple {
+  background: linear-gradient(135deg, rgba(168, 85, 247, 0.18), rgba(126, 34, 206, 0.28));
+  color: #9333EA;
+  border: 1px solid rgba(168, 85, 247, 0.35);
+}
+
+[data-theme="dark"] .cc-core-avatar--purple {
+  color: #C084FC;
+}
+
+.cc-core-avatar--emerald {
+  background: linear-gradient(135deg, rgba(16, 185, 129, 0.18), rgba(5, 150, 105, 0.28));
+  color: #059669;
+  border: 1px solid rgba(16, 185, 129, 0.35);
+}
+
+[data-theme="dark"] .cc-core-avatar--emerald {
+  color: #34D399;
+}
+
+.cc-core-info {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+}
+
+.cc-core-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 0.72rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--accent-primary);
+}
+
+.cc-core-name {
+  font-family: var(--font-display);
+  font-size: 1.2rem;
+  font-weight: 800;
+  color: var(--text-primary);
+  margin: 0;
+}
+
+.cc-core-role {
+  font-size: 0.85rem;
+  color: var(--text-secondary);
+  margin: 0;
+}
+
+@media (max-width: 900px) {
+  .cc-core-team-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 640px) {
+  .cc-core-team-wrap {
+    margin-top: 48px;
+    padding-top: 36px;
+  }
+
+  .cc-core-team-title {
+    font-size: 1.65rem;
+  }
+
+  .cc-core-team-grid {
+    grid-template-columns: 1fr;
+    gap: 14px;
+  }
+
+  .cc-core-member-card {
+    padding: 20px;
+  }
+}
