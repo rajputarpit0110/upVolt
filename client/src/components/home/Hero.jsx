@@ -1,11 +1,11 @@
 import React, { useState, useEffect, useRef, useCallback } from 'react';
 import { Link } from 'react-router-dom';
 import { ChevronLeft, ChevronRight } from 'lucide-react';
-import { fetchBanners, DEFAULT_BANNERS } from '../../services/bannerService';
+import { fetchBanners, getCachedBanners } from '../../services/bannerService';
 import './Hero.css';
 
 export const Hero = () => {
-  const [banners, setBanners] = useState(DEFAULT_BANNERS);
+  const [banners, setBanners] = useState(getCachedBanners);
   const [currentIndex, setCurrentIndex] = useState(0);
   const [isPaused, setIsPaused] = useState(false);
 

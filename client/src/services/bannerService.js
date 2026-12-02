@@ -5,32 +5,40 @@ const API_BASE = `${API_BASE_URL}/api/banners`;
 export const DEFAULT_BANNERS = [
   {
     _id: 'default-1',
-    title: 'Diwali Mega Sale - Flat 5% OFF (8 Nov - 12 Nov)',
-    image: '/images/banners/diwali_offer_banner.jpg',
+    title: 'Arduino Nano - Compact Power for IoT & Robotics',
+    image: '/images/banners/arduino_nano_banner.jpg',
     mobileImage: '',
-    link: '/shop',
+    link: '/shop?category=Development+Boards',
     order: 0,
     isActive: true
   },
   {
     _id: 'default-2',
-    title: 'Arduino Nano - Compact Power for IoT & Robotics',
-    image: '/images/banners/arduino_nano_banner.jpg',
-    mobileImage: '',
-    link: '/shop?category=Development+Boards',
-    order: 1,
-    isActive: true
-  },
-  {
-    _id: 'default-3',
     title: 'Smart IoT & Robotics Kits - Hardware + Tested Code',
     image: '/images/banners/iot_robotics_kits_banner.jpg',
     mobileImage: '',
     link: '/shop?category=IoT+Kits',
-    order: 2,
+    order: 1,
     isActive: true
   }
 ];
+
+const BANNERS_CACHE_KEY = 'upvolt_cached_banners';
+
+export const getCachedBanners = () => {
+  try {
+    const raw = localStorage.getItem(BANNERS_CACHE_KEY);
+    if (raw) {
+      const parsed = JSON.parse(raw);
+      if (Array.isArray(parsed) && parsed.length > 0) {
+        return parsed;
+      }
+    }
+  } catch {
+    // ignore storage errors
+  }
+  return DEFAULT_BANNERS;
+};
 
 /**
  * Fetch all active hero banners for public homepage display
@@ -40,6 +48,11 @@ export const fetchBanners = async () => {
     const res = await fetch(API_BASE);
     const data = await safeJson(res);
     if (res.ok && data && data.banners && data.banners.length > 0) {
+      try {
+        localStorage.setItem(BANNERS_CACHE_KEY, JSON.stringify(data.banners));
+      } catch {
+        // ignore storage errors
+      }
       return {
         banners: data.banners,
         count: data.banners.length,

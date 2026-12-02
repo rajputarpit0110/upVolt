@@ -6,20 +6,11 @@ import { uploadImageToCloudinary } from '../config/cloudinary.js';
 // Pre-seeded starter hero banners
 export const getInitialBanners = () => [
   {
-    title: 'Diwali Mega Sale - Flat 5% OFF (8 Nov - 12 Nov)',
-    image: '/images/banners/diwali_offer_banner.jpg',
-    mobileImage: '',
-    link: '/shop',
-    order: 0,
-    isActive: true,
-    addedByName: 'upVolt Core'
-  },
-  {
     title: 'Arduino Nano - Compact Power for IoT & Robotics',
     image: '/images/banners/arduino_nano_banner.jpg',
     mobileImage: '',
     link: '/shop?category=Development+Boards',
-    order: 1,
+    order: 0,
     isActive: true,
     addedByName: 'upVolt Core'
   },
@@ -28,7 +19,7 @@ export const getInitialBanners = () => [
     image: '/images/banners/iot_robotics_kits_banner.jpg',
     mobileImage: '',
     link: '/shop?category=IoT+Kits',
-    order: 2,
+    order: 1,
     isActive: true,
     addedByName: 'upVolt Core'
   }
